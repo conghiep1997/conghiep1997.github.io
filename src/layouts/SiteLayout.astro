@@ -1,0 +1,68 @@
+---
+import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import SiteHeader from '@components/SiteHeader.astro';
+import SiteFooter from '@components/SiteFooter.astro';
+import DraftNotice from '@components/DraftNotice.astro';
+import '../styles/global.css';
+import { messages, type Locale } from '@i18n/messages';
+import { withBase } from '@lib/paths';
+import profile from '@data/profile.json';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path: string;
+  pageKey?: string;
+}
+
+const { locale, title, description, path, pageKey = '' } = Astro.props;
+const t = messages[locale];
+const draft = import.meta.env.PUBLIC_DRAFT !== 'false';
+const canonical = Astro.site ? new URL(withBase(path), Astro.site).toString() : undefined;
+const socialLinks = Object.values(profile.social).filter(Boolean);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Nguyen Cong Hiep',
+  jobTitle: 'Backend Developer',
+  knowsAbout: ['VB.NET', 'ASP.NET MVC', 'Web API', 'Oracle', 'Microsoft SQL Server', 'Unit testing', 'Code review'],
+  ...(canonical ? { url: canonical } : {}),
+  ...(socialLinks.length ? { sameAs: socialLinks } : {}),
+};
+---
+
+<!doctype html>
+<html lang={locale} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={draft ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="theme-color" content="#f4f7f6" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:site_name" content={t.siteTitle} />
+    <meta property="og:image" content={Astro.site ? new URL(withBase('/images/og-default.svg'), Astro.site).toString() : withBase('/images/og-default.svg')} />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script is:inline src={withBase('/theme-init.js')}></script>
+  </head>
+  <body class:list={[`page-${pageKey}`, { 'is-draft': draft }]}>
+    <a class="skip-link" href="#main-content">{locale === 'en' ? 'Skip to content' : 'Bỏ qua đến nội dung'}</a>
+    <SiteHeader locale={locale} pageKey={pageKey} />
+    <main id="main-content" tabindex="-1">
+      {draft && <div class="page-wrap"><DraftNotice locale={locale} /></div>}
+      <slot />
+    </main>
+    <SiteFooter locale={locale} />
+    <script is:inline src={withBase('/site.js')}></script>
+  </body>
+</html>

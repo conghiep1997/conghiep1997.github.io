@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Nguyen Cong Hiep — Backend Developer</title>
+  <desc id="desc">Enterprise software engineering experience, presented as a map of business workflows and engineering practice.</desc>
+  <rect width="1200" height="630" fill="#f4f7f6"/>
+  <path d="M0 0h18v630H0z" fill="#27656c"/>
+  <text x="90" y="142" fill="#27656c" font-family="monospace" font-size="23">SOFTWARE ENGINEERING · ENTERPRISE SYSTEMS</text>
+  <text x="88" y="244" fill="#183033" font-family="Arial, sans-serif" font-size="72" font-weight="600">Nguyen Cong Hiep</text>
+  <text x="91" y="318" fill="#183033" font-family="Arial, sans-serif" font-size="42">Backend developer</text>
+  <path d="M90 384h1020" stroke="#d8e1df" stroke-width="2"/>
+  <g fill="#536568" font-family="monospace" font-size="23">
+    <text x="90" y="450">ERP</text><text x="275" y="450">VB.NET</text><text x="480" y="450">SQL</text><text x="655" y="450">CODE REVIEW</text><text x="915" y="450">TESTING</text>
+  </g>
+  <g fill="#27656c"><circle cx="212" cy="442" r="5"/><circle cx="414" cy="442" r="5"/><circle cx="592" cy="442" r="5"/><circle cx="842" cy="442" r="5"/></g>
+</svg>

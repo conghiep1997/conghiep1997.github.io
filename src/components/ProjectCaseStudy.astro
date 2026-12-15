@@ -1,0 +1,67 @@
+---
+import { getEntry, render } from 'astro:content';
+import type { Locale } from '@i18n/messages';
+import { withBase } from '@lib/paths';
+
+interface Props { locale: Locale; entryId: string }
+const { locale, entryId } = Astro.props;
+const project = await getEntry('projects', entryId);
+if (!project || project.data.status !== 'completed' || project.data.lang !== locale) throw new Error(`Completed project ${entryId} was not found for ${locale}.`);
+const { Content } = await render(project);
+const d = project.data;
+const projectSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: d.title,
+  description: d.description,
+  programmingLanguage: d.technologies,
+  ...(d.repository ? { codeRepository: d.repository } : {}),
+  ...(Astro.site ? { url: new URL(withBase(`${locale === 'vi' ? '/vi' : ''}/projects/${project.id}/`), Astro.site).toString() } : {}),
+};
+const sections = [
+  { title: locale === 'en' ? 'Business problem' : 'Bài toán nghiệp vụ', body: d.description },
+  { title: locale === 'en' ? 'Functional requirements' : 'Yêu cầu chức năng', list: d.functionalRequirements },
+  { title: locale === 'en' ? 'Non-functional requirements' : 'Yêu cầu phi chức năng', list: d.nonFunctionalRequirements },
+  { title: locale === 'en' ? 'Technology selection' : 'Lựa chọn công nghệ', list: d.technologies },
+  { title: locale === 'en' ? 'Architecture' : 'Kiến trúc', body: d.architecture },
+  { title: locale === 'en' ? 'Database design' : 'Thiết kế cơ sở dữ liệu', body: d.databaseDesign },
+  { title: locale === 'en' ? 'API design' : 'Thiết kế API', body: d.apiDesign },
+  { title: locale === 'en' ? 'Key decisions' : 'Quyết định kỹ thuật', list: d.decisions },
+  { title: locale === 'en' ? 'Alternatives and trade-offs' : 'Phương án và đánh đổi', list: d.alternatives },
+  { title: locale === 'en' ? 'Security' : 'Bảo mật', list: d.security },
+  { title: locale === 'en' ? 'Testing strategy' : 'Chiến lược kiểm thử', list: d.testing },
+  { title: locale === 'en' ? 'Performance' : 'Hiệu năng', list: d.performance },
+  { title: locale === 'en' ? 'Deployment' : 'Triển khai', body: d.deployment },
+  { title: locale === 'en' ? 'Limitations' : 'Giới hạn', list: d.limitations },
+  { title: locale === 'en' ? 'Lessons learned' : 'Bài học', list: d.lessons },
+  { title: locale === 'en' ? 'Future improvements' : 'Cải tiến tiếp theo', list: d.futureWork },
+];
+---
+
+<article class="page-wrap case-study">
+  <script type="application/ld+json" set:html={JSON.stringify(projectSchema).replaceAll('<', '\\u003c')} />
+  <header class="page-heading"><p class="section-kicker">{d.category} · {d.status}</p><h1>{d.title}</h1><p>{d.description}</p><ul class="tag-list">{d.technologies.map((technology) => <li>{technology}</li>)}</ul></header>
+  <div class="case-study-meta">
+    {d.repository && <a href={d.repository} rel="noopener noreferrer" target="_blank">{locale === 'en' ? 'GitHub repository' : 'Repository GitHub'}</a>}
+    {d.demo && <a href={d.demo} rel="noopener noreferrer" target="_blank">{locale === 'en' ? 'Live demo' : 'Bản demo'}</a>}
+    {d.screenshots.map((screenshot) => <a href={withBase(screenshot)}>{locale === 'en' ? 'Project screenshot' : 'Ảnh dự án'}</a>)}
+  </div>
+  {sections.map((section) => <section class="content-section case-section"><h2>{section.title}</h2>{section.body && <p>{section.body}</p>}{section.list && section.list.length > 0 && <ul class="plain-list">{section.list.map((item) => <li>{item}</li>)}</ul>}</section>)}
+  {d.mermaid.length > 0 && <script>
+    if (document.querySelector('pre code.language-mermaid')) {
+    const { default: mermaid } = await import('mermaid');
+    const blocks = [...document.querySelectorAll('pre code.language-mermaid')];
+    for (const code of blocks) {
+      const node = document.createElement('div');
+      node.className = 'mermaid';
+      node.textContent = code.textContent ?? '';
+      code.closest('pre')?.replaceWith(node);
+    }
+    mermaid.initialize({ startOnLoad: false, theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral', securityLevel: 'strict' });
+    await mermaid.run({ nodes: [...document.querySelectorAll<HTMLElement>('.mermaid')] });
+    }
+  </script>}
+  <section class="content-section"><h2>{locale === 'en' ? 'AI assistance disclosure' : 'Công khai việc sử dụng AI'}</h2><p>{d.aiDisclosure}</p></section>
+  <div class="article-body prose"><Content /></div>
+  <p class="article-back"><a href={withBase(`${locale === 'vi' ? '/vi' : ''}/projects/`)}>{locale === 'en' ? 'Back to projects' : 'Về danh sách dự án'}</a></p>
+</article>

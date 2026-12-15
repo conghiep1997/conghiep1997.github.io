@@ -1,0 +1,43 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import type { Locale } from '@i18n/messages';
+import { withBase } from '@lib/paths';
+
+interface Props { locale: Locale; entryId: string }
+const { locale, entryId } = Astro.props;
+const post = await getEntry('blog', entryId);
+if (!post || post.data.draft || post.data.lang !== locale) throw new Error(`Published article ${entryId} was not found for ${locale}.`);
+const { Content, headings } = await render(post);
+const words = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+const readingMinutes = Math.max(1, Math.ceil(words / 220));
+const allPosts = await getCollection('blog', ({ data }) => !data.draft && data.lang === locale);
+const relatedPosts = post.data.related.map((id) => allPosts.find((item) => item.id === id)).filter((item) => item !== undefined);
+---
+
+<article class="page-wrap article-page">
+  <header class="page-heading article-heading">
+    <p class="section-kicker">{post.data.category}</p>
+    <h1>{post.data.title}</h1>
+    <p>{post.data.description}</p>
+    <div class="article-meta"><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString(locale === 'en' ? 'en' : 'vi-VN')}</time><span>{readingMinutes} {locale === 'en' ? 'min read' : 'phút đọc'}</span></div>
+    <ul class="tag-list">{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>
+  </header>
+  {headings.length > 1 && <nav class="article-toc" aria-label={locale === 'en' ? 'Table of contents' : 'Mục lục'}><h2>{locale === 'en' ? 'On this page' : 'Trong bài viết'}</h2><ol>{headings.filter((heading) => heading.depth === 2 || heading.depth === 3).map((heading) => <li class:list={[{ 'toc-nested': heading.depth === 3 }]}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav>}
+  <div class="article-body prose"><Content /></div>
+  {post.data.mermaid.length > 0 && <script>
+    if (document.querySelector('pre code.language-mermaid')) {
+    const { default: mermaid } = await import('mermaid');
+    const blocks = [...document.querySelectorAll('pre code.language-mermaid')];
+    for (const code of blocks) {
+      const node = document.createElement('div');
+      node.className = 'mermaid';
+      node.textContent = code.textContent ?? '';
+      code.closest('pre')?.replaceWith(node);
+    }
+    mermaid.initialize({ startOnLoad: false, theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral', securityLevel: 'strict' });
+    await mermaid.run({ nodes: [...document.querySelectorAll<HTMLElement>('.mermaid')] });
+    }
+  </script>}
+  {relatedPosts.length > 0 && <aside class="related-posts content-section"><h2>{locale === 'en' ? 'Related articles' : 'Bài viết liên quan'}</h2><ul class="plain-list">{relatedPosts.map((item) => <li><a href={withBase(`${locale === 'vi' ? '/vi' : ''}/blog/${item.id}/`)}>{item.data.title}</a></li>)}</ul></aside>}
+  <p class="article-back"><a href={withBase(`${locale === 'vi' ? '/vi' : ''}/blog/`)}>{locale === 'en' ? 'Back to articles' : 'Về danh sách bài viết'}</a></p>
+</article>

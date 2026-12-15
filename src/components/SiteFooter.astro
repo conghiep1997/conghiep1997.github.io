@@ -1,0 +1,25 @@
+---
+import { messages, type Locale } from '@i18n/messages';
+import { pagePath } from '@lib/paths';
+import profile from '@data/profile.json';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+const links: Array<{ label: string; url: string }> = [];
+if (profile.social.github) links.push({ label: 'GitHub', url: profile.social.github });
+if (profile.social.linkedin) links.push({ label: 'LinkedIn', url: profile.social.linkedin });
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-name">Nguyen Cong Hiep <span>·</span> {locale === 'en' ? 'Backend Developer' : 'Lập trình viên Backend'}</p>
+    <p class="footer-note">{t.common.footer}</p>
+    <div class="footer-links">
+      {links.map((link) => <a href={link.url} rel="me noopener noreferrer" target="_blank">{link.label}</a>)}
+      {profile.publicEmail && <a href={`mailto:${profile.publicEmail}`}>{locale === 'en' ? 'Email' : 'Email'}</a>}
+      <a href={pagePath(locale, 'contact')}>{t.navigation.contact}</a>
+    </div>
+    <p class="footer-meta">{t.common.updatedDate} · <a href={pagePath(locale, 'resume')}>{t.navigation.resume}</a></p>
+  </div>
+</footer>

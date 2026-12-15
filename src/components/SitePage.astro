@@ -1,0 +1,139 @@
+---
+import { getCollection } from 'astro:content';
+import profile from '@data/profile.json';
+import type { PageKey } from '@data/pages';
+import { roadmap } from '@data/roadmap';
+import { skillGroups, unverifiedCategories } from '@data/skills';
+import { messages, type Locale } from '@i18n/messages';
+import { withBase } from '@lib/paths';
+import ResumeDocument from '@components/ResumeDocument.astro';
+
+interface Props { locale: Locale; pageKey: PageKey }
+const { locale, pageKey } = Astro.props;
+const t = messages[locale];
+const info = t.pages[pageKey];
+const visiblePosts = (await getCollection('blog', ({ data }) => !data.draft && data.lang === locale)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const domainNames = locale === 'en'
+  ? profile.experience.project.domains
+  : ['Kiểm soát chi phí', 'Quản lý thi công', 'Quản lý tồn kho', 'Quản lý nhân sự', 'Kế toán'];
+const projectResponsibilities = locale === 'en'
+  ? profile.experience.project.responsibilities
+  : ['Phân tích và thiết kế', 'Phát triển', 'Rà soát mã nguồn', 'Tối ưu', 'Sửa lỗi'];
+const responsibilityLabels = locale === 'en'
+  ? ['Detailed design', 'Programming', 'Self-review', 'Unit testing', 'Code review', 'Clean-code practices']
+  : ['Thiết kế chi tiết', 'Lập trình', 'Tự rà soát', 'Kiểm thử đơn vị', 'Rà soát mã nguồn', 'Thực hành clean code'];
+const educationDate = locale === 'en' ? '2015–2020' : '2015–2020';
+const evidenceLabel = (evidence: string) => {
+  if (evidence === 'professional experience') return t.common.professionalExperience;
+  if (evidence === 'practical experience') return t.common.practicalExperience;
+  return t.common.familiarWith;
+};
+---
+
+{pageKey === 'about' && <div class="page-wrap">
+  <header class="page-heading"><p class="section-kicker">{t.common.evidence}</p><h1>{info.title}</h1><p>{t.about.lead}</p></header>
+  <section class="content-section"><p class="prose">{t.about.copy}</p></section>
+  <section class="content-section content-grid">
+    <div><h2>{t.about.strengthsTitle}</h2><ul class="plain-list">{t.about.strengths.map((item) => <li>{item}</li>)}</ul></div>
+    <div><h2>{t.about.clarifyTitle}</h2><ul class="plain-list">{t.about.clarify.map((item) => <li>{item}</li>)}</ul></div>
+  </section>
+  <section class="content-section"><h2>{t.experience.educationTitle}</h2><p>{profile.education.institution} · {profile.education.program} · {educationDate}</p><p class="evidence-note">{t.experience.educationNote}</p></section>
+</div>}
+
+{pageKey === 'experience' && <div class="page-wrap">
+  <header class="page-heading"><p class="section-kicker">{t.common.sourceLabel}: January 2021 CV</p><h1>{info.title}</h1><p>{info.description}</p></header>
+  <section class="content-section">
+    <article class="timeline-entry">
+      <div><time class="timeline-date">{t.experience.currentDate}</time><p class="evidence-note">{t.experience.periodNote}</p></div>
+      <div>
+        <h2>{t.experience.company}</h2><h3>{t.experience.title}</h3>
+        <h3>{t.experience.responsibilitiesTitle}</h3><ul class="plain-list">{responsibilityLabels.map((item) => <li>{item}</li>)}</ul>
+        <h3>{t.experience.projectTitle}</h3><p>{t.experience.projectDates}</p><p class="evidence-note">{t.experience.projectNote}</p>
+        <div class="content-grid">
+          <div><h3>{t.experience.domainsTitle}</h3><ul class="plain-list">{domainNames.map((item) => <li>{item}</li>)}</ul></div>
+          <div><h3>{t.experience.activitiesTitle}</h3><ul class="plain-list">{projectResponsibilities.map((item) => <li>{item}</li>)}</ul></div>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section class="content-section content-grid">
+    <div><h2>{t.experience.educationTitle}</h2><p>{profile.education.institution}</p><p>{profile.education.program} · {educationDate}</p><p class="evidence-note">{t.experience.educationNote}</p></div>
+    <div><h2>{t.experience.languageTitle}</h2><p>{t.experience.languageNote}</p></div>
+  </section>
+</div>}
+
+{pageKey === 'skills' && <div class="page-wrap">
+  <header class="page-heading"><p class="section-kicker">{t.common.evidence}</p><h1>{info.title}</h1><p>{t.skills.lead}</p></header>
+  <section class="content-section skill-groups">
+    {skillGroups.map((group) => <article class="skill-group">
+      <h2>{group.title[locale]}</h2>
+      <ul class="skill-items">{group.items.map((skill) => <li><span><span class="skill-name">{skill.name}</span><span class="skill-source">{skill.source}</span></span><span class="skill-evidence">{evidenceLabel(skill.evidence)}</span></li>)}</ul>
+    </article>)}
+  </section>
+  <section class="content-section unverified-skills"><h2>{t.skills.unverifiedTitle}</h2><div class="content-grid">{unverifiedCategories.map((item) => <div><h3>{item.title[locale]}</h3><p>{item[locale]}</p></div>)}</div></section>
+</div>}
+
+{pageKey === 'projects' && <div class="page-wrap">
+  <header class="page-heading"><p class="section-kicker">{t.common.evidence}</p><h1>{info.title}</h1><p>{t.projects.lead}</p></header>
+  <section class="content-section">
+    <h2>{t.projects.professionalTitle}</h2>
+    <article class="evidence-project">
+      <div class="project-meta"><span>{t.projects.professionalStatus}</span><span>{profile.experience.project.dates}</span></div>
+      <h3>{t.experience.projectTitle}</h3><p>{t.projects.professionalDescription}</p>
+      <div class="content-grid">
+        <div><h3>{t.experience.domainsTitle}</h3><ul class="plain-list">{domainNames.map((item) => <li>{item}</li>)}</ul></div>
+        <div><h3>{t.experience.activitiesTitle}</h3><ul class="plain-list">{projectResponsibilities.map((item) => <li>{item}</li>)}</ul></div>
+      </div>
+      <ul class="tag-list">{['VB.NET', 'WinForms', 'ASP.NET MVC', 'Oracle', 'SQL Server', 'Active Reports'].map((item) => <li>{item}</li>)}</ul>
+    </article>
+  </section>
+  <section class="content-section"><h2>{t.projects.roadmapTitle}</h2><p>{t.projects.roadmapLead}</p><div class="project-roadmap">
+    {roadmap.map((project) => <article class="roadmap-item"><span class="roadmap-number">{project.id}</span><div><span class="roadmap-status">{t.common.planned}</span><h3>{project.title[locale]}</h3><p>{project.focus[locale]}</p><ul class="tag-list">{project.topics.map((topic) => <li>{topic}</li>)}</ul></div></article>)}
+  </div></section>
+</div>}
+
+{pageKey === 'lab' && <div class="page-wrap">
+  <header class="page-heading"><p class="section-kicker">{t.common.planned}</p><h1>{info.title}</h1><p>{t.lab.lead}</p></header>
+  <section class="content-section"><div class="empty-state"><h2>{t.lab.empty}</h2><p>{t.common.noFabricatedWork}</p></div></section>
+  <section class="content-section"><h2>{t.lab.plannedTitle}</h2><ul class="tag-list">{t.lab.ideas.map((idea) => <li>{idea}</li>)}</ul></section>
+</div>}
+
+{pageKey === 'aiAutomation' && <div class="page-wrap">
+  <header class="page-heading"><p class="section-kicker">{locale === 'en' ? 'Engineering responsibility' : 'Trách nhiệm kỹ thuật'}</p><h1>{info.title}</h1><p>{t.aiAutomation.lead}</p></header>
+  <section class="content-section content-grid">
+    <div><h2>{t.aiAutomation.rulesTitle}</h2><ul class="plain-list">{t.aiAutomation.rules.map((rule) => <li>{rule}</li>)}</ul></div>
+    <div><h2>{t.aiAutomation.evidenceTitle}</h2><p>{t.aiAutomation.evidence}</p><p class="evidence-note">{t.common.pending}</p></div>
+  </section>
+</div>}
+
+{pageKey === 'blog' && <div class="page-wrap">
+  <header class="page-heading"><p class="section-kicker">{locale === 'en' ? 'Reviewed technical notes' : 'Ghi chú kỹ thuật đã rà soát'}</p><h1>{info.title}</h1><p>{t.blog.lead}</p></header>
+  <section class="content-section">
+    <label class="search-field"><span>{t.blog.searchLabel}</span><input type="search" data-blog-search placeholder={t.blog.searchPlaceholder} autocomplete="off" /></label>
+    {visiblePosts.length > 0 ? <div class="blog-list" data-blog-list>
+      {visiblePosts.map((post) => <article class="blog-row" data-search={JSON.stringify([post.data.title, post.data.category, ...post.data.tags]).toLowerCase()}>
+        <div><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString(locale === 'en' ? 'en' : 'vi-VN')}</time><p>{post.data.category}</p></div>
+        <div><h2><a href={withBase(`${locale === 'vi' ? '/vi' : ''}/blog/${post.id}/`)}>{post.data.title}</a></h2><p>{post.data.description}</p></div>
+      </article>)}
+    </div> : <div class="empty-state"><h2>{t.blog.emptyTitle}</h2><p>{t.blog.emptyText}</p></div>}
+    <p class="search-empty" data-search-empty hidden>{t.blog.noResults}</p>
+  </section>
+  <section class="content-section"><h2>{locale === 'en' ? 'Editorial roadmap' : 'Lộ trình nội dung'}</h2><ul class="plain-list">{t.blog.topics.map((topic) => <li>{topic}</li>)}</ul></section>
+</div>}
+
+{pageKey === 'resume' && <div class="page-wrap">
+  <header class="page-heading"><p class="section-kicker">ATS-friendly · Selectable text · A4 print</p><h1>{info.title}</h1><p>{t.resume.lead}</p></header>
+  <section class="content-section"><div class="evidence-note">{t.resume.sourceWarning}</div><div class="resume-tools">
+    <a class="button" href={withBase('/resume/backend-software-engineer.pdf')} download>{locale === 'en' ? t.resume.backendTitle : t.resume.backendTitle} · PDF</a>
+    <a class="button button-secondary" href={withBase('/resume/ai-ready-software-engineer.pdf')} download>{t.resume.aiTitle} · PDF</a>
+  </div><h2>{t.resume.backendTitle}</h2><p>{t.resume.backendSummary}</p><ResumeDocument locale={locale} variant="backend" /><h2>{t.resume.aiTitle}</h2><p>{t.resume.aiSummary}</p><ResumeDocument locale={locale} variant="aiReady" /></section>
+</div>}
+
+{pageKey === 'contact' && <div class="page-wrap">
+  <header class="page-heading"><p class="section-kicker">{locale === 'en' ? 'Public contact' : 'Liên hệ công khai'}</p><h1>{info.title}</h1><p>{t.contact.lead}</p></header>
+  <section class="content-section"><dl>
+    <div class="contact-row"><dt>{t.contact.emailLabel}</dt><dd>{profile.publicEmail ? <a href={`mailto:${profile.publicEmail}`}>{profile.publicEmail}</a> : t.contact.notSet}</dd></div>
+    <div class="contact-row"><dt>{t.contact.githubLabel}</dt><dd>{profile.social.github ? <a href={profile.social.github} rel="noopener noreferrer" target="_blank">{profile.social.github}</a> : t.contact.notSet}</dd></div>
+    <div class="contact-row"><dt>{t.contact.linkedinLabel}</dt><dd>{profile.social.linkedin ? <a href={profile.social.linkedin} rel="noopener noreferrer" target="_blank">{profile.social.linkedin}</a> : t.contact.notSet}</dd></div>
+  </dl></section>
+</div>}

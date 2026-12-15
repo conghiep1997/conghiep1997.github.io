@@ -1,0 +1,52 @@
+---
+import SiteLayout from '@layouts/SiteLayout.astro';
+import WorkMap from '@components/WorkMap.astro';
+import { messages } from '@i18n/messages';
+import { pagePath } from '@lib/paths';
+import { withBase } from '@lib/paths';
+const t = messages.en;
+const experienceLink = pagePath('en', 'experience');
+const skillsLink = pagePath('en', 'skills');
+const projectsLink = pagePath('en', 'projects');
+const resumeLink = pagePath('en', 'resume');
+const contactLink = pagePath('en', 'contact');
+---
+
+<SiteLayout locale="en" title={t.siteTitle} description={t.home.summary} path="/" pageKey="home">
+  <div class="page-wrap">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <p class="hero-kicker">{t.home.eyebrow}</p>
+        <h1 id="home-title">{t.home.title}</h1>
+        <p class="hero-summary">{t.home.summary}</p>
+        <div class="hero-actions">
+          <a class="button" href={resumeLink}>{t.home.viewResume}</a>
+          <a class="button button-secondary" href={withBase('/resume/backend-software-engineer.pdf')} download>{t.home.downloadResume}</a>
+        </div>
+      </div>
+      <WorkMap locale="en" />
+    </section>
+    <section class="home-sections" aria-label="Profile overview">
+      <article class="home-section">
+        <h2>{t.home.timelineTitle}</h2>
+        <time>{t.home.timelineDate}</time>
+        <p>{t.home.timelineDescription}</p>
+        <a class="text-link" href={experienceLink}>{t.common.readMore}</a>
+      </article>
+      <article class="home-section">
+        <h2>{t.home.projectTitle}</h2>
+        <p>{t.home.projectDescription}</p>
+        <a class="text-link" href={projectsLink}>{t.navigation.projects}</a>
+      </article>
+      <article class="home-section">
+        <h2>{t.home.capabilityTitle}</h2>
+        <p>VB.NET, ASP.NET MVC, Web API, Oracle, SQL Server, unit testing, and code review.</p>
+        <a class="text-link" href={skillsLink}>{t.navigation.skills}</a>
+      </article>
+    </section>
+    <section class="home-closing">
+      <p>{t.home.contactCta}</p>
+      <a href={contactLink}>{t.home.contactLink}</a>
+    </section>
+  </div>
+</SiteLayout>

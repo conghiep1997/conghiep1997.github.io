@@ -1,0 +1,34 @@
+---
+import profile from '@data/profile.json';
+import { messages, type Locale } from '@i18n/messages';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+const domains = locale === 'en'
+  ? profile.experience.project.domains
+  : ['Kiểm soát chi phí', 'Quản lý thi công', 'Quản lý tồn kho', 'Quản lý nhân sự', 'Kế toán'];
+---
+
+<figure class="work-map" aria-labelledby="work-map-title">
+  <figcaption class="work-map-heading">
+    <div>
+      <h2 id="work-map-title">{t.home.mapTitle}</h2>
+      <p>{t.home.mapCaption}</p>
+    </div>
+  </figcaption>
+  <div class="map-columns">
+    <div class="map-column map-domains">
+      <h3>{locale === 'en' ? 'Business areas' : 'Lĩnh vực nghiệp vụ'}</h3>
+      <ul>{domains.map((domain) => <li>{domain}</li>)}</ul>
+    </div>
+    <div class="map-connector" aria-hidden="true"><span></span></div>
+    <div class="map-column map-practice">
+      <h3>{locale === 'en' ? 'Engineering work' : 'Công việc kỹ thuật'}</h3>
+      <ul>{t.home.workflow.map((step) => <li>{step}</li>)}</ul>
+    </div>
+  </div>
+  <div class="map-stack">
+    <span>VB.NET</span><span>Oracle</span><span>SQL Server</span><span>Active Reports</span>
+  </div>
+  <p class="map-source">{t.common.sourceLabel}: {locale === 'en' ? 'construction ERP work listed in the 2021 CV' : 'công việc ERP xây dựng được ghi trong CV năm 2021'}</p>
+</figure>

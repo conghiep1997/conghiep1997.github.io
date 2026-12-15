@@ -1,0 +1,10 @@
+---
+import SiteLayout from '@layouts/SiteLayout.astro';
+import { messages } from '@i18n/messages';
+import { pagePath } from '@lib/paths';
+const t = messages.en;
+---
+
+<SiteLayout locale="en" title={`Page not found — ${t.siteTitle}`} description="The requested page does not exist." path="/404.html" pageKey="404">
+  <div class="page-wrap not-found"><p class="section-kicker">404</p><h1>Page not found</h1><p>The address may have changed or the page may not exist.</p><a class="button" href={pagePath('en', 'home')}>Return home</a></div>
+</SiteLayout>

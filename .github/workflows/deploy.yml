@@ -1,0 +1,87 @@
+name: Build and deploy portfolio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      artifact-name: github-pages
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Configure GitHub Pages paths
+        env:
+          CUSTOM_SITE_URL: ${{ vars.SITE_URL }}
+          PUBLIC_DRAFT_SETTING: ${{ vars.PUBLIC_DRAFT }}
+        shell: bash
+        run: |
+          repository_name="${GITHUB_REPOSITORY#*/}"
+          if [ -n "$CUSTOM_SITE_URL" ]; then
+            if [[ ! "$CUSTOM_SITE_URL" =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?$ ]]; then
+              echo "SITE_URL must be an HTTPS origin without a path."
+              exit 1
+            fi
+            site_url="$CUSTOM_SITE_URL"
+            base_path="/"
+          else
+            site_url="https://${GITHUB_REPOSITORY_OWNER}.github.io"
+            if [ "$repository_name" = "${GITHUB_REPOSITORY_OWNER}.github.io" ]; then
+              base_path="/"
+            else
+              base_path="/$repository_name"
+            fi
+          fi
+          if [ "$PUBLIC_DRAFT_SETTING" = "false" ]; then
+            public_draft="false"
+          else
+            public_draft="true"
+          fi
+          echo "SITE_URL=$site_url" >> "$GITHUB_ENV"
+          echo "BASE_PATH=$base_path" >> "$GITHUB_ENV"
+          echo "PUBLIC_DRAFT=$public_draft" >> "$GITHUB_ENV"
+      - name: Install dependencies
+        run: npm ci
+      - name: Type check
+        run: npm run check
+      - name: Validate factual content data
+        run: npm run check:content
+      - name: Build static site
+        run: npm run build
+      - name: Check generated internal links
+        run: npm run check:links
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

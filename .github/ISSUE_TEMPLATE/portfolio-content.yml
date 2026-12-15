@@ -1,0 +1,35 @@
+name: Portfolio content update
+description: Propose a factual profile, experience, project, or article update.
+title: "[Content]: "
+labels: [content]
+body:
+  - type: markdown
+    attributes:
+      value: "Use evidence and note whether the content is professional, personal, learning, AI-assisted, or planned."
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      placeholder: Experience, skills, project, blog, or resume
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed content
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and source date
+    validations:
+      required: true
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Disclosure checks
+      options:
+        - label: No private contact details are included.
+        - label: Employer and client disclosure is permitted.
+        - label: Work status and metrics are accurate.

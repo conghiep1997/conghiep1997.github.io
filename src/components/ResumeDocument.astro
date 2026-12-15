@@ -1,0 +1,49 @@
+---
+import resumeData from '@data/resumes.json';
+import { messages, type Locale } from '@i18n/messages';
+import { withBase } from '@lib/paths';
+
+interface Props { locale: Locale; variant: 'backend' | 'aiReady'; standalone?: boolean }
+const { locale, variant, standalone = false } = Astro.props;
+const t = messages[locale];
+const resume = resumeData.variants[variant];
+const headings = t.resume;
+const skills = variant === 'backend'
+  ? resume.skills
+  : resume.skills;
+const variantPath = variant === 'backend' ? '/resume/backend/' : '/resume/ai-ready/';
+---
+
+<article class="resume-sheet" aria-label={resume.title}>
+  <header class="resume-document-header">
+    <h2>{resumeData.common.name}</h2>
+    <p class="resume-headline">{resume.title}</p>
+    <p class="resume-draft">{resumeData.common.sourceNote}</p>
+    {resumeData.common.email && <p><a href={`mailto:${resumeData.common.email}`}>{resumeData.common.email}</a></p>}
+    {resumeData.common.links.length > 0 && <p>{resumeData.common.links.join(' · ')}</p>}
+  </header>
+
+  <section>
+    <h3>{locale === 'en' ? 'Professional summary' : 'Tóm tắt chuyên môn'}</h3>
+    <p>{resume.summary}</p>
+  </section>
+  <section>
+    <h3>{headings.experienceHeading}</h3>
+    <p><strong>{resumeData.common.experience.title}</strong> · {resumeData.common.experience.company}</p>
+    <p>{resumeData.common.experience.period}</p>
+    <p>{resumeData.common.experience.summary}</p>
+    <p><strong>{resumeData.common.experience.project}</strong></p>
+    <p>{resumeData.common.experience.projectDetails}</p>
+    <p>{resumeData.common.experience.technology}</p>
+  </section>
+  <section>
+    <h3>{headings.skillsHeading}</h3>
+    <p>{skills.join(' · ')}</p>
+  </section>
+  <section>
+    <h3>{headings.educationHeading}</h3>
+    <p>{resumeData.common.education}</p>
+  </section>
+  {!resumeData.common.email && <p class="resume-draft">{headings.contactPending}</p>}
+  {!standalone && <a class="resume-print-only-link" href={withBase(variantPath)}>{locale === 'en' ? 'Open print layout' : 'Mở bố cục in'}</a>}
+</article>

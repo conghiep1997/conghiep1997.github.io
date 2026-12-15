@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '@layouts/SiteLayout.astro';
+import SitePage from '@components/SitePage.astro';
+import BlogArticle from '@components/BlogArticle.astro';
+import ProjectCaseStudy from '@components/ProjectCaseStudy.astro';
+import { pageDefinitions, type PageKey } from '@data/pages';
+import { messages, type Locale } from '@i18n/messages';
+
+export async function getStaticPaths() {
+  const staticPaths = pageDefinitions.flatMap((page) => [
+    { params: { slug: page.slug }, props: { locale: 'en' as Locale, pageKey: page.key, kind: 'page' as const, path: `/${page.slug}/` } },
+    { params: { slug: `vi/${page.slug}` }, props: { locale: 'vi' as Locale, pageKey: page.key, kind: 'page' as const, path: `/vi/${page.slug}/` } },
+  ]);
+
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const postPaths = posts.flatMap((post) => {
+    const locale = post.data.lang;
+    const prefix = locale === 'vi' ? 'vi/' : '';
+    const pagePath = `/${prefix}blog/${post.id}/`;
+    return [{ params: { slug: `${prefix}blog/${post.id}` }, props: { locale, pageKey: 'blog' as PageKey, kind: 'blog' as const, entryId: post.id, path: pagePath, seoTitle: post.data.title, seoDescription: post.data.description } }];
+  });
+
+  const projects = await getCollection('projects', ({ data }) => data.status === 'completed');
+  const projectPaths = projects.flatMap((project) => {
+    const locale = project.data.lang;
+    const prefix = locale === 'vi' ? 'vi/' : '';
+    const pagePath = `/${prefix}projects/${project.id}/`;
+    return [{ params: { slug: `${prefix}projects/${project.id}` }, props: { locale, pageKey: 'projects' as PageKey, kind: 'project' as const, entryId: project.id, path: pagePath, seoTitle: project.data.title, seoDescription: project.data.description } }];
+  });
+
+  return [...staticPaths, ...postPaths, ...projectPaths];
+}
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+  kind: 'page' | 'blog' | 'project';
+  path: string;
+  entryId?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+}
+const { locale, pageKey, kind, path, entryId, seoTitle, seoDescription } = Astro.props;
+const t = messages[locale];
+const pageInfo = t.pages[pageKey];
+const title = `${kind === 'page' ? pageInfo.title : seoTitle ?? pageInfo.title} — ${t.siteTitle}`;
+const description = kind === 'page' ? pageInfo.description : seoDescription ?? pageInfo.description;
+---
+
+<SiteLayout locale={locale} title={title} description={description} path={path} pageKey={pageKey}>
+  {kind === 'page' && <SitePage locale={locale} pageKey={pageKey} />}
+  {kind === 'blog' && entryId && <BlogArticle locale={locale} entryId={entryId} />}
+  {kind === 'project' && entryId && <ProjectCaseStudy locale={locale} entryId={entryId} />}
+</SiteLayout>

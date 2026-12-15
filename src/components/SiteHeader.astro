@@ -1,0 +1,40 @@
+---
+import { pageDefinitions, type PageKey } from '@data/pages';
+import { messages, type Locale } from '@i18n/messages';
+import { pagePath } from '@lib/paths';
+
+interface Props { locale: Locale; pageKey: string }
+const { locale, pageKey } = Astro.props;
+const t = messages[locale];
+const homePath = pagePath(locale, 'home');
+const switchLocale = locale === 'en' ? 'vi' : 'en';
+const languagePath = pageKey === 'home'
+  ? pagePath(switchLocale, 'home')
+  : pagePath(switchLocale, pageDefinitions.find((page) => page.key === pageKey)?.slug ?? '');
+const navItems = pageDefinitions.filter((page) => ['about', 'experience', 'skills', 'projects', 'lab', 'aiAutomation', 'blog', 'resume', 'contact'].includes(page.key));
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href={homePath} aria-label={`${t.siteTitle}, home`}>
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-name">Nguyen Cong Hiep</span>
+    </a>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-navigation" aria-label={t.common.menu}>
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="primary-navigation" data-mobile-nav aria-label={locale === 'en' ? 'Primary navigation' : 'Điều hướng chính'}>
+      {navItems.map((item) => (
+        <a href={pagePath(locale, item.slug)} aria-current={pageKey === item.key ? 'page' : undefined}>
+          {t.navigation[item.key as PageKey]}
+        </a>
+      ))}
+    </nav>
+    <div class="header-actions">
+      <a class="language-switch" href={languagePath} lang={switchLocale}>{locale === 'en' ? t.common.switchLanguage : t.common.switchLanguageBack}</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label={t.common.toggleTheme} title={t.common.toggleTheme}>
+        <span class="theme-icon" aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </div>
+</header>

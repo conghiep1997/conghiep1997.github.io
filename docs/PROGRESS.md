@@ -16,5 +16,5 @@
 - Confirm current employment and dates since 2021, education completion, English level, seniority, current technologies, and any public email or LinkedIn details.
 - Confirm permission to publish employer/client/product details.
 - Add actual repositories, completed project case studies, runnable lab work, and technical articles; the eight roadmap entries remain planned.
-- Mobile Lighthouse, complete manual assistive-technology review, and deployment test on a live GitHub Pages repo remain outstanding.
-- Owner asked to deploy the portfolio to GitHub Pages. The intended first publication is a public noindex preview; confirm the Actions deployment before calling it live.
+- Mobile Lighthouse, complete manual assistive-technology review, live-page Lighthouse, custom-domain DNS, and browser print-to-PDF remain outstanding.
+- Deployed as a public noindex preview to `https://conghiep1997.github.io/`. GitHub Actions build/deploy passed and the published page returned HTTP 200; see `TEST_REPORT.md`.

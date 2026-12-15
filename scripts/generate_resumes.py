@@ -49,6 +49,9 @@ def build_resume(variant_key: str, filename: str, source: dict, variant: dict, s
         (
             "Experience",
             [
+                f"{common['splus']['title']} | {common['splus']['company']}",
+                common["splus"]["period"],
+                common["splus"]["summary"],
                 f"{experience['title']} | {experience['company']}",
                 experience["period"],
                 experience["summary"],
@@ -69,7 +72,7 @@ def build_resume(variant_key: str, filename: str, source: dict, variant: dict, s
         canvas.saveState()
         canvas.setFont("Helvetica", 8)
         canvas.setFillColor(colors.HexColor("#536568"))
-        canvas.drawString(16 * mm, 9 * mm, f"Draft | {variant_key} resume | Source: January 2021 CV")
+        canvas.drawString(16 * mm, 9 * mm, f"Draft | {variant_key} resume | Source: supplied CV")
         canvas.drawRightString(194 * mm, 9 * mm, str(document.page))
         canvas.restoreState()
 

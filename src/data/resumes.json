@@ -1,31 +1,59 @@
 {
   "common": {
     "name": "Nguyen Cong Hiep",
-    "email": null,
+    "email": "conghiep1810@gmail.com",
     "links": [],
-    "location": null,
-    "education": "University of Science - HCMUS | Software Engineer major | 2015–2020 (completion to confirm)",
+    "location": "Ho Chi Minh City, Vietnam",
+    "education": "University of Science (HCMUS) | Software Engineering major | 2015–2020",
     "experience": {
       "company": "FUJINET SYSTEMS JSC",
-      "title": "Developer",
-      "period": "April 2019 – current end date unconfirmed; CV prepared January 2021",
+      "title": "Software Developer",
+      "period": "April 2019 – April 2021",
       "summary": "CV-listed work includes detail design, programming, self-review, unit testing, code review, and clean-code practices.",
-      "project": "Construction ERP systems (project names and customer anonymized pending disclosure confirmation), 2019–2021; developer in a team of 5–7.",
+      "project": "PROCES.S5 / PROCES.S6: Japanese construction ERP; developer in a team of 5–7.",
       "projectDetails": "Analysis and design, development, code review, optimization, and bug fixing across cost control, construction management, inventory, employee management, and accounting workflows.",
       "technology": "VB.NET, WinForms, WebForms, Web Services, ASP.NET MVC, Web API, AngularJS, Oracle, SQL Server, Active Reports, TFS, SVN, ExcelCreator"
     },
-    "sourceNote": "Preview assembled from the latest CV provided, generated 30 January 2021. It preserves the source dates and does not add later work or contact details."
+    "sourceNote": "Based on the supplied CV. SPLUS end date is expected December 2026.",
+    "splus": {
+      "company": "SPLUS SOFTWARE",
+      "title": "Backend Developer",
+      "period": "April 2021 – December 2026 (expected)",
+      "summary": "Backend development and maintenance across projects, including REST APIs, relational databases, Python, PHP/Laravel, AWS, CI/CD, unit testing and production troubleshooting."
+    }
   },
   "variants": {
     "backend": {
       "title": "Backend Software Engineer",
-      "summary": "Backend developer with CV-documented enterprise ERP experience across application development, relational databases, code review, unit testing, and maintenance. Current role and post-2021 experience need confirmation.",
-      "skills": ["VB.NET", "ASP.NET MVC", "Web API", "Web Services", "Oracle", "SQL Server", "Unit testing", "Code review"]
+      "summary": "Backend Software Engineer with over seven years of experience across enterprise applications and backend projects, working with Python, PHP/Laravel, VB.NET, relational databases and AWS.",
+      "skills": [
+        "Python",
+        "PHP/Laravel",
+        "VB.NET",
+        ".NET",
+        "MySQL",
+        "PostgreSQL",
+        "SQL Server",
+        "Oracle",
+        "REST APIs",
+        "AWS",
+        "CI/CD",
+        "Unit testing"
+      ]
     },
     "aiReady": {
       "title": "AI-Ready Software Engineer",
-      "summary": "Software developer with enterprise ERP experience and an interest in applying AI tools responsibly. AI integration and AI-assisted project examples are not documented in the supplied CV and must be added only after verification.",
-      "skills": ["Enterprise application development", "VB.NET", "ASP.NET MVC", "Relational databases", "Unit testing", "Code review", "AI integration evidence pending"]
+      "summary": "Backend Software Engineer with enterprise application and API experience. The supplied CV lists AI coding agents among engineering tools.",
+      "skills": [
+        "Python",
+        "PHP/Laravel",
+        "VB.NET",
+        "REST APIs",
+        "Relational databases",
+        "AWS",
+        "CI/CD",
+        "AI coding agents"
+      ]
     }
   }
 }

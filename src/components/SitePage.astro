@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import profile from '@data/profile.json';
 import type { PageKey } from '@data/pages';
 import { roadmap } from '@data/roadmap';
-import { skillGroups, unverifiedCategories } from '@data/skills';
+import { skillGroups } from '@data/skills';
 import { messages, type Locale } from '@i18n/messages';
 import { withBase } from '@lib/paths';
 import ResumeDocument from '@components/ResumeDocument.astro';
@@ -41,8 +41,12 @@ const evidenceLabel = (evidence: string) => {
 </div>}
 
 {pageKey === 'experience' && <div class="page-wrap">
-  <header class="page-heading"><p class="section-kicker">{t.common.sourceLabel}: January 2021 CV</p><h1>{info.title}</h1><p>{info.description}</p></header>
+  <header class="page-heading"><p class="section-kicker">{t.common.evidence}</p><h1>{info.title}</h1><p>{info.description}</p></header>
   <section class="content-section">
+    <article class="timeline-entry">
+      <div><time class="timeline-date">{locale === 'en' ? 'April 2021 – December 2026 (expected)' : 'Tháng 4/2021 – tháng 12/2026 (dự kiến)'}</time></div>
+      <div><h2>SPLUS SOFTWARE</h2><h3>Backend Developer</h3><ul class="plain-list">{(locale === 'en' ? ['Worked across multiple software projects and backend technologies.', 'Developed and maintained REST APIs and database-related functionality.', 'Worked with Python, PHP/Laravel, relational databases, AWS, CI/CD, unit testing and production troubleshooting.'] : ['Làm việc trên nhiều dự án phần mềm và công nghệ backend.', 'Phát triển và bảo trì REST API cùng các chức năng cơ sở dữ liệu.', 'Làm việc với Python, PHP/Laravel, cơ sở dữ liệu quan hệ, AWS, CI/CD, kiểm thử đơn vị và xử lý sự cố production.']).map(item => <li>{item}</li>)}</ul></div>
+    </article>
     <article class="timeline-entry">
       <div><time class="timeline-date">{t.experience.currentDate}</time><p class="evidence-note">{t.experience.periodNote}</p></div>
       <div>
@@ -70,7 +74,7 @@ const evidenceLabel = (evidence: string) => {
       <ul class="skill-items">{group.items.map((skill) => <li><span><span class="skill-name">{skill.name}</span><span class="skill-source">{skill.source}</span></span><span class="skill-evidence">{evidenceLabel(skill.evidence)}</span></li>)}</ul>
     </article>)}
   </section>
-  <section class="content-section unverified-skills"><h2>{t.skills.unverifiedTitle}</h2><div class="content-grid">{unverifiedCategories.map((item) => <div><h3>{item.title[locale]}</h3><p>{item[locale]}</p></div>)}</div></section>
+
 </div>}
 
 {pageKey === 'projects' && <div class="page-wrap">
@@ -102,7 +106,7 @@ const evidenceLabel = (evidence: string) => {
   <header class="page-heading"><p class="section-kicker">{locale === 'en' ? 'Engineering responsibility' : 'Trách nhiệm kỹ thuật'}</p><h1>{info.title}</h1><p>{t.aiAutomation.lead}</p></header>
   <section class="content-section content-grid">
     <div><h2>{t.aiAutomation.rulesTitle}</h2><ul class="plain-list">{t.aiAutomation.rules.map((rule) => <li>{rule}</li>)}</ul></div>
-    <div><h2>{t.aiAutomation.evidenceTitle}</h2><p>{t.aiAutomation.evidence}</p><p class="evidence-note">{t.common.pending}</p></div>
+    <div><h2>{t.aiAutomation.evidenceTitle}</h2><p>{t.aiAutomation.evidence}</p></div>
   </section>
 </div>}
 
@@ -123,10 +127,9 @@ const evidenceLabel = (evidence: string) => {
 
 {pageKey === 'resume' && <div class="page-wrap">
   <header class="page-heading"><p class="section-kicker">ATS-friendly · Selectable text · A4 print</p><h1>{info.title}</h1><p>{t.resume.lead}</p></header>
-  <section class="content-section"><div class="evidence-note">{t.resume.sourceWarning}</div><div class="resume-tools">
-    <a class="button" href={withBase('/resume/backend-software-engineer.pdf')} download>{locale === 'en' ? t.resume.backendTitle : t.resume.backendTitle} · PDF</a>
-    <a class="button button-secondary" href={withBase('/resume/ai-ready-software-engineer.pdf')} download>{t.resume.aiTitle} · PDF</a>
-  </div><h2>{t.resume.backendTitle}</h2><p>{t.resume.backendSummary}</p><ResumeDocument locale={locale} variant="backend" /><h2>{t.resume.aiTitle}</h2><p>{t.resume.aiSummary}</p><ResumeDocument locale={locale} variant="aiReady" /></section>
+  <section class="content-section"><div class="resume-tools">
+    <a class="button" href={withBase('/resume/Nguyen_Cong_Hiep_CV_Black.pdf')} download>{locale === 'en' ? 'Download original CV' : 'Tải CV gốc'} · PDF</a>
+  </div><ResumeDocument locale={locale} variant="backend" /></section>
 </div>}
 
 {pageKey === 'contact' && <div class="page-wrap">

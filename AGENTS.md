@@ -3,12 +3,12 @@
 ## Content accuracy and privacy
 
 - Treat `src/data/profile.json` and `src/data/resumes.json` as the factual profile source. Keep both in sync.
-- The source CV is dated January 2021. Do not change the current-role end date, education completion, English level, or current seniority without updated evidence.
+- The current source CV lists SPLUS SOFTWARE from April 2021 through December 2026 (expected) and FUJINET from April 2019 through April 2021. Keep the expected end date qualified; do not infer education completion or unlisted experience.
 - Keep the commercial customer and project product names anonymized until disclosure permission is confirmed.
-- Do not add date of birth, gender, home address, personal phone, or unapproved contact details.
+- Do not add date of birth, gender, home address, or personal phone. The email address in the supplied CV is used as the public contact.
 - Keep planned, active, completed, professional, personal, learning, and AI-assisted work clearly distinguished.
 - Do not claim that a roadmap entry is complete or add unmeasured project metrics.
-- The site builds in private-draft mode by default and emits `noindex`. Do not turn off draft mode, publish, or deploy until the owner approves the public content.
+- GitHub Pages is public and the owner enabled indexing. Preserve the repository variable `PUBLIC_DRAFT=false` unless the owner requests a change.
 
 ## Engineering
 

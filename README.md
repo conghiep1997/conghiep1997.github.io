@@ -2,7 +2,7 @@
 
 An Astro and TypeScript portfolio and online resume, designed as a static GitHub Pages site. Content is data-driven, with English as the default and Vietnamese translations.
 
-> **Public preview:** this uses the latest CV provided, generated on 30 January 2021. It preserves the dates in that document, does not add later work, anonymizes the client project, omits personal contact details, and emits `noindex` by default.
+> The site uses the supplied `Nguyen_Cong_Hiep_CV_Black.pdf`. It lists SPLUS SOFTWARE from April 2021 to December 2026 (expected) and FUJINET from April 2019 to April 2021. GitHub Pages is public and indexing is enabled through the repository variable `PUBLIC_DRAFT=false`.
 
 ## Requirements
 
@@ -51,7 +51,7 @@ The workflow in `.github/workflows/deploy.yml` builds and deploys the `main` bra
 - User site repo named `username.github.io`: the workflow uses `/` as its base.
 - Project site repo: the workflow uses `/<repository>` as its base.
 - Optional custom domain: add a repository variable named `SITE_URL` containing only an HTTPS origin, configure DNS, and add the domain to `public/CNAME`.
-- `PUBLIC_DRAFT` defaults to `true`. It keeps the visible draft notice, `noindex` metadata, a robots disallow, and omits the sitemap. Only set it to `false` after reviewing and approving all content for public release.
+- `PUBLIC_DRAFT` defaults to `true` when unset. The deployed repository sets it to `false`, enabling indexing and the sitemap.
 
 No secrets or backend service are required. The contact page is static and has no fake form endpoint. Features that need a server are outside this site.
 

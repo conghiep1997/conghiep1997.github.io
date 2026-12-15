@@ -1,49 +1,18 @@
 ---
-import resumeData from '@data/resumes.json';
-import { messages, type Locale } from '@i18n/messages';
 import { withBase } from '@lib/paths';
-
+import type { Locale } from '@i18n/messages';
 interface Props { locale: Locale; variant: 'backend' | 'aiReady'; standalone?: boolean }
-const { locale, variant, standalone = false } = Astro.props;
-const t = messages[locale];
-const resume = resumeData.variants[variant];
-const headings = t.resume;
-const skills = variant === 'backend'
-  ? resume.skills
-  : resume.skills;
-const variantPath = variant === 'backend' ? '/resume/backend/' : '/resume/ai-ready/';
+const { locale, standalone = false } = Astro.props;
 ---
-
-<article class="resume-sheet" aria-label={resume.title}>
-  <header class="resume-document-header">
-    <h2>{resumeData.common.name}</h2>
-    <p class="resume-headline">{resume.title}</p>
-    <p class="resume-draft">{resumeData.common.sourceNote}</p>
-    {resumeData.common.email && <p><a href={`mailto:${resumeData.common.email}`}>{resumeData.common.email}</a></p>}
-    {resumeData.common.links.length > 0 && <p>{resumeData.common.links.join(' · ')}</p>}
-  </header>
-
-  <section>
-    <h3>{locale === 'en' ? 'Professional summary' : 'Tóm tắt chuyên môn'}</h3>
-    <p>{resume.summary}</p>
+<article class="resume-sheet">
+  <header><h2>Nguyen Cong Hiep</h2><p class="resume-headline">Backend Software Engineer</p><p>Ho Chi Minh City, Vietnam · <a href="mailto:conghiep1810@gmail.com">conghiep1810@gmail.com</a></p></header>
+  <section><h3>{locale === 'en' ? 'Professional summary' : 'Tóm tắt chuyên môn'}</h3><p>{locale === 'en' ? 'Backend Software Engineer with over seven years of experience across enterprise applications and backend projects. Worked with Python, PHP/Laravel, VB.NET, relational databases and AWS, including API development, testing and production troubleshooting.' : 'Kỹ sư phần mềm backend với hơn bảy năm kinh nghiệm trong ứng dụng doanh nghiệp và dự án backend. Làm việc với Python, PHP/Laravel, VB.NET, cơ sở dữ liệu quan hệ và AWS, bao gồm phát triển API, kiểm thử và xử lý sự cố production.'}</p></section>
+  <section><h3>{locale === 'en' ? 'Experience' : 'Kinh nghiệm'}</h3>
+    <p><strong>Backend Developer · SPLUS SOFTWARE</strong><br />{locale === 'en' ? 'April 2021 – December 2026 (expected)' : 'Tháng 4/2021 – tháng 12/2026 (dự kiến)'}</p>
+    <p>{locale === 'en' ? 'Backend development and maintenance across projects, including REST APIs, databases, Python, PHP/Laravel, AWS, CI/CD, unit testing and production troubleshooting.' : 'Phát triển và bảo trì backend qua nhiều dự án, bao gồm REST API, cơ sở dữ liệu, Python, PHP/Laravel, AWS, CI/CD, kiểm thử đơn vị và xử lý sự cố production.'}</p>
+    <p><strong>Software Developer · FUJINET SYSTEMS JSC</strong><br />April 2019 – April 2021</p><p>PROCES.S5 / PROCES.S6 · Japanese construction ERP · VB.NET, ASP.NET MVC, Oracle, SQL Server, AngularJS, ActiveReports</p>
   </section>
-  <section>
-    <h3>{headings.experienceHeading}</h3>
-    <p><strong>{resumeData.common.experience.title}</strong> · {resumeData.common.experience.company}</p>
-    <p>{resumeData.common.experience.period}</p>
-    <p>{resumeData.common.experience.summary}</p>
-    <p><strong>{resumeData.common.experience.project}</strong></p>
-    <p>{resumeData.common.experience.projectDetails}</p>
-    <p>{resumeData.common.experience.technology}</p>
-  </section>
-  <section>
-    <h3>{headings.skillsHeading}</h3>
-    <p>{skills.join(' · ')}</p>
-  </section>
-  <section>
-    <h3>{headings.educationHeading}</h3>
-    <p>{resumeData.common.education}</p>
-  </section>
-  {!resumeData.common.email && <p class="resume-draft">{headings.contactPending}</p>}
-  {!standalone && <a class="resume-print-only-link" href={withBase(variantPath)}>{locale === 'en' ? 'Open print layout' : 'Mở bố cục in'}</a>}
+  <section><h3>{locale === 'en' ? 'Technical skills' : 'Kỹ năng kỹ thuật'}</h3><p>Python · PHP/Laravel · VB.NET · .NET · MySQL · PostgreSQL · SQL Server · Oracle · REST APIs · OOP · SOLID · AWS · CI/CD · TFS · SVN · AI coding agents · React · AngularJS</p></section>
+  <section><h3>{locale === 'en' ? 'Education and languages' : 'Học vấn và ngôn ngữ'}</h3><p>University of Science (HCMUS) · Software Engineering · 2015–2020</p><p>{locale === 'en' ? 'Vietnamese: native · English: basic technical reading' : 'Tiếng Việt: bản ngữ · Tiếng Anh: đọc tài liệu kỹ thuật cơ bản'}</p></section>
+  {!standalone && <a href={withBase('/resume/backend/')}>{locale === 'en' ? 'Open print layout' : 'Mở bố cục in'}</a>}
 </article>

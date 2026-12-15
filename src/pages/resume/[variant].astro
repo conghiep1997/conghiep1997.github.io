@@ -15,14 +15,14 @@ interface Props { variant: 'backend' | 'aiReady' }
 const { variant } = Astro.props;
 const locale: Locale = 'en';
 const t = messages[locale];
-const title = variant === 'backend' ? t.resume.backendTitle : t.resume.aiTitle;
+const title = t.resume.backendTitle;
 const path = variant === 'backend' ? '/resume/backend/' : '/resume/ai-ready/';
-const pdf = variant === 'backend' ? 'backend-software-engineer.pdf' : 'ai-ready-software-engineer.pdf';
+const pdf = 'Nguyen_Cong_Hiep_CV_Black.pdf';
 ---
 
 <SiteLayout locale={locale} title={`${title} — ${t.siteTitle}`} description={t.resume.lead} path={path} pageKey="resume">
   <div class="page-wrap resume-page">
-    <header class="page-heading"><p class="section-kicker">A4 · ATS-friendly · selectable text</p><h1>{title}</h1><p>{t.resume.sourceWarning}</p></header>
+    <header class="page-heading"><p class="section-kicker">A4 · ATS-friendly · selectable text</p><h1>{title}</h1><p>{t.resume.lead}</p></header>
     <div class="resume-tools no-print">
       <a class="button" href={withBase(`/resume/${pdf}`)} download>{locale === 'en' ? 'Download PDF' : 'Tải PDF'}</a>
       <button class="button button-secondary" type="button" data-print>{t.common.print}</button>

@@ -5,21 +5,21 @@
     "vi": "Lập trình viên backend"
   },
   "summary": {
-    "en": "My CV records work on ERP software for construction business workflows, including analysis, development, code review, unit testing, optimization, and bug fixing. This preview uses the latest CV provided, prepared in January 2021; it does not state later employment dates or experience.",
-    "vi": "CV ghi nhận kinh nghiệm phát triển phần mềm ERP cho các quy trình trong ngành xây dựng, gồm phân tích, phát triển, rà soát mã nguồn, kiểm thử đơn vị, tối ưu và sửa lỗi. Bản xem trước này dùng CV mới nhất bạn cung cấp, lập tháng 1 năm 2021; tài liệu không ghi mốc công việc hay kinh nghiệm sau đó."
+    "en": "Backend Software Engineer with over seven years of experience across enterprise applications and backend projects. Worked with Python, PHP/Laravel, VB.NET, relational databases and AWS, including API development, testing and production troubleshooting.",
+    "vi": "Kỹ sư phần mềm backend với hơn bảy năm kinh nghiệm trong ứng dụng doanh nghiệp và các dự án backend. Làm việc với Python, PHP/Laravel, VB.NET, cơ sở dữ liệu quan hệ và AWS; phát triển API, kiểm thử và xử lý sự cố production."
   },
-  "cvAsOf": "2021-01-30",
-  "publicEmail": null,
+  "cvAsOf": null,
+  "publicEmail": "conghiep1810@gmail.com",
   "social": {
     "github": "https://github.com/conghiep1997",
     "linkedin": null
   },
   "experience": {
     "company": "FUJINET SYSTEMS JSC",
-    "title": "Developer",
+    "title": "Software Developer",
     "startDate": "2019-04",
-    "endDate": null,
-    "currentInSource": true,
+    "endDate": "2021-04",
+    "currentInSource": false,
     "responsibilities": [
       "Detail design",
       "Programming",
@@ -56,11 +56,18 @@
   },
   "language": {
     "name": "English",
-    "sourceDescription": "Read document basic",
+    "sourceDescription": "Basic technical reading",
     "currentLevelConfirmed": false
   },
   "draftNotice": {
     "en": "Preview based on the latest CV provided, prepared in January 2021. Dates and skills reflect that document; no later experience is added.",
     "vi": "Bản xem trước dựa trên CV mới nhất bạn cung cấp, lập tháng 1 năm 2021. Mốc thời gian và kỹ năng phản ánh tài liệu đó; không thêm kinh nghiệm sau này."
+  },
+  "splus": {
+    "company": "SPLUS SOFTWARE",
+    "title": "Backend Developer",
+    "startDate": "2021-04",
+    "endDate": "2026-12",
+    "endDateExpected": true
   }
 }

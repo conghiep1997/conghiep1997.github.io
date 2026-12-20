@@ -105,6 +105,12 @@ const evidenceLabel = (evidence: string) => {
       <p>{t.projects.earnRadarDescription}</p>
       <a href="https://github.com/conghiep1997/earn-radar">{t.projects.sourceLink}</a>
     </article>
+    <article class="evidence-project">
+      <div class="project-meta"><span>{t.projects.autoLedgerStatus}</span></div>
+      <h3>AutoLedger</h3>
+      <p>{t.projects.autoLedgerDescription}</p>
+      <a href="https://github.com/conghiep1997/auto-ledger">{t.projects.sourceLink}</a>
+    </article>
   </section>
   <section class="content-section"><h2>{t.projects.roadmapTitle}</h2><p>{t.projects.roadmapLead}</p><div class="project-roadmap">
     {roadmap.map((project) => <article class="roadmap-item"><span class="roadmap-number">{project.id}</span><div><span class="roadmap-status">{t.common.planned}</span><h3>{project.title[locale]}</h3><p>{project.focus[locale]}</p><ul class="tag-list">{project.topics.map((topic) => <li>{topic}</li>)}</ul></div></article>)}

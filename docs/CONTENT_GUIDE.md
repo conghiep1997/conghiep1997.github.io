@@ -2,7 +2,7 @@
 
 ## Source of truth
 
-The owner confirmed the supplied CV is the latest one available. It was generated on 30 January 2021, so preserve its dates as written and do not infer employment or project history after that document date.
+The owner confirmed the supplied CV is the latest one available. It lists FUJINET from April 2019 through April 2021 and SPLUS from April 2021 through December 2026 (expected). Preserve the expected qualification and do not infer degree completion or unlisted experience.
 
 ## Profile and employment
 

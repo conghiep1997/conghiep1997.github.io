@@ -60,8 +60,8 @@
     "currentLevelConfirmed": false
   },
   "draftNotice": {
-    "en": "Preview based on the latest CV provided, prepared in January 2021. Dates and skills reflect that document; no later experience is added.",
-    "vi": "Bản xem trước dựa trên CV mới nhất bạn cung cấp, lập tháng 1 năm 2021. Mốc thời gian và kỹ năng phản ánh tài liệu đó; không thêm kinh nghiệm sau này."
+    "en": "Based on the supplied CV. The SPLUS end date of December 2026 is expected; degree completion is not confirmed.",
+    "vi": "Dựa trên CV đã cung cấp. Mốc kết thúc tại SPLUS tháng 12/2026 là dự kiến; tình trạng tốt nghiệp chưa được xác nhận."
   },
   "splus": {
     "company": "SPLUS SOFTWARE",

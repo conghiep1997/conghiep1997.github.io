@@ -2,7 +2,7 @@
 
 An Astro and TypeScript portfolio and online resume, designed as a static GitHub Pages site. Content is data-driven, with English as the default and Vietnamese translations.
 
-> The site uses the supplied CV and the owner-confirmed education update: HCMUS Software Engineering, 2015–2019, graduated. SPLUS SOFTWARE remains listed from April 2021 to December 2026 (expected) and FUJINET from April 2019 to April 2021. Current downloads are generated from `src/data/resumes.json`; the legacy PDF URL now serves the same current Backend PDF, and the original source is preserved in Git history. GitHub Pages is public and indexing is enabled through the repository variable `PUBLIC_DRAFT=false`.
+> The site uses the supplied CV and the owner-confirmed education update: HCMUS College Diploma in Software Engineering, 2015–2019. SPLUS SOFTWARE remains listed from April 2021 to December 2026 (expected) and FUJINET from April 2019 to April 2021. Current downloads are generated from `src/data/resumes.json`; the legacy PDF URL now serves the same current Backend PDF, and the original source is preserved in Git history. GitHub Pages is public and indexing is enabled through the repository variable `PUBLIC_DRAFT=false`.
 
 ## Requirements
 

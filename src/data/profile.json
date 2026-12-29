@@ -5,8 +5,8 @@
     "vi": "Lập trình viên backend"
   },
   "summary": {
-    "en": "Backend Software Engineer with over seven years of experience across enterprise applications and backend projects. Worked with Python, PHP/Laravel, VB.NET, relational databases and AWS, including API development, testing and production troubleshooting.",
-    "vi": "Kỹ sư phần mềm backend với hơn bảy năm kinh nghiệm trong ứng dụng doanh nghiệp và các dự án backend. Làm việc với Python, PHP/Laravel, VB.NET, cơ sở dữ liệu quan hệ và AWS; phát triển API, kiểm thử và xử lý sự cố production."
+    "en": "Backend Software Engineer with 7+ years of experience in enterprise applications and backend development, including REST APIs, relational databases, testing, maintenance and production troubleshooting. Experience with Python, PHP/Laravel, VB.NET and AWS; practical AI-assisted automation projects with public source code.",
+    "vi": "Kỹ sư phần mềm backend với hơn 7 năm kinh nghiệm phát triển ứng dụng doanh nghiệp và backend, bao gồm REST API, cơ sở dữ liệu quan hệ, kiểm thử, bảo trì và xử lý sự cố production. Có kinh nghiệm Python, PHP/Laravel, VB.NET và AWS; thực hiện các dự án tự động hóa có AI hỗ trợ với mã nguồn công khai."
   },
   "cvAsOf": null,
   "publicEmail": "conghiep1810@gmail.com",
@@ -52,16 +52,24 @@
     "institution": "University of Science - HCMUS",
     "program": "Software Engineering",
     "dates": "2015–2019",
-    "completionConfirmed": true
+    "completionConfirmed": true,
+    "credential": {
+      "en": "College Diploma",
+      "vi": "Bằng cao đẳng"
+    }
   },
   "language": {
     "name": "English",
-    "sourceDescription": "Basic technical reading",
-    "currentLevelConfirmed": false
+    "sourceDescription": "Basic (self-assessed); technical reading with support",
+    "currentLevelConfirmed": true,
+    "description": {
+      "en": "Vietnamese: native | English: basic (self-assessed), technical reading with support",
+      "vi": "Tiếng Việt: bản ngữ | Tiếng Anh: cơ bản (tự đánh giá), đọc tài liệu kỹ thuật có hỗ trợ"
+    }
   },
   "draftNotice": {
-    "en": "Based on the supplied CV and owner-confirmed education. The SPLUS end date of December 2026 is expected.",
-    "vi": "Dựa trên CV đã cung cấp và thông tin học vấn đã được xác nhận. Mốc kết thúc tại SPLUS tháng 12/2026 là dự kiến."
+    "en": "Preview build; not for distribution.",
+    "vi": "Bản xem trước; chưa dùng để phát hành."
   },
   "splus": {
     "company": "SPLUS SOFTWARE",

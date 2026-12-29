@@ -16,7 +16,9 @@ assert.equal(profile.education.institution, 'University of Science - HCMUS');
 assert.equal(profile.education.program, 'Software Engineering');
 assert.equal(profile.education.dates, '2015–2019');
 assert.equal(profile.education.completionConfirmed, true);
-assert.equal(resumes.common.education, 'University of Science (HCMUS) | Software Engineering | 2015–2019 | Graduated');
+assert.equal(profile.education.credential.en, 'College Diploma');
+assert.equal(profile.education.credential.vi, 'Bằng cao đẳng');
+assert.equal(resumes.common.education, 'University of Science (HCMUS) | College Diploma, Software Engineering | 2015–2019');
 
 for (const field of ['name', 'kind', 'source', 'site']) {
   assert.equal(profile.personalProject[field], resumes.common.personalProject[field]);
@@ -24,6 +26,12 @@ for (const field of ['name', 'kind', 'source', 'site']) {
 assert.equal(profile.personalProject.summary.en, resumes.common.personalProject.summary);
 assert.equal(resumes.common.personalProject.kind, 'AI-assisted personal project');
 assert.equal(resumes.common.email, profile.publicEmail);
+assert.equal(resumes.common.languages.en, profile.language.description.en);
+assert.equal(resumes.common.languages.vi, profile.language.description.vi);
+assert.equal(resumes.common.links.find(link => link.label === 'GitHub').url, profile.social.github);
+assert.deepEqual(resumes.common.selectedProjects.map(project => project.name), ['B2R', 'Hipe Studio']);
+assert.equal(resumes.variants.aiReady.title, 'Backend & AI-Assisted Automation Engineer');
+assert.equal(Object.hasOwn(resumes.common, 'sourceNote'), false);
 
 for (const filename of ['backend-software-engineer.pdf', 'ai-ready-software-engineer.pdf']) {
   await access(new URL(`../public/resume/${filename}`, import.meta.url));

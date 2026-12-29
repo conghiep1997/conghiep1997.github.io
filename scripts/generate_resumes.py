@@ -40,46 +40,43 @@ def add_paragraph(story: list, value: str, style: ParagraphStyle) -> None:
 def build_resume(variant_key: str, filename: str, source: dict, variant: dict, styles: dict) -> None:
     common = source["common"]
     experience = common["experience"]
-    personal_project = common["personalProject"]
     story = []
     add_paragraph(story, common["name"], styles["name"])
     add_paragraph(story, variant["title"], styles["headline"])
     add_paragraph(story, f"{common['location']} | {common['email']}", styles["body"])
-    add_paragraph(story, common["sourceNote"], styles["draft"])
+    links = ' | '.join(f'<link href={quoteattr(link["url"])} color="#242424">{escape(link["url"].replace("https://", "").rstrip("/"))}</link>' for link in common["links"])
+    story.append(Paragraph(links, styles["body"]))
 
-    for heading, paragraphs in [
-        ("Professional Summary", [variant["summary"]]),
-        (
-            "Experience",
-            [
-                f"{common['splus']['title']} | {common['splus']['company']}",
-                common["splus"]["period"],
-                common["splus"]["summary"],
-                f"{experience['title']} | {experience['company']}",
-                experience["period"],
-                experience["summary"],
-                experience["project"],
-                experience["projectDetails"],
-                f"Technologies: {experience['technology']}",
-            ],
-        ),
-        ("Technical Skills", [", ".join(variant["skills"])]),
-        ("Education", [common["education"]]),
-        ("Personal Project (AI-assisted)", [f"{personal_project['name']} | {personal_project['summary']}"]),
-    ]:
-        story.append(Spacer(1, 3 * mm))
-        add_paragraph(story, heading, styles["section"])
-        for paragraph in paragraphs:
-            add_paragraph(story, paragraph, styles["body"])
+    def heading(title):
+        story.append(Spacer(1, 2 * mm))
+        add_paragraph(story, title, styles["section"])
 
-    for label, url in [("Source", personal_project["source"]), ("Website", personal_project["site"])]:
-        story.append(Paragraph(f'{label}: <link href={quoteattr(url)} color="#27656c">{escape(url)}</link>', styles["body"]))
+    heading("Professional Summary")
+    add_paragraph(story, variant["summary"], styles["body"])
+
+    heading("Experience")
+    for job in [common["splus"], experience]:
+        add_paragraph(story, f"{job['title']} | {job['company']} | {job['period']}", styles["role"])
+        for bullet in job["bullets"]:
+            add_paragraph(story, "- " + bullet["en"], styles["body"])
+
+    heading("Technical Skills")
+    add_paragraph(story, ", ".join(variant["skills"]), styles["body"])
+
+    heading("Selected Personal Projects (AI-assisted)")
+    for project in common["selectedProjects"]:
+        link = f'<link href={quoteattr(project["source"])} color="#242424"><b>{escape(project["name"])}</b></link>'
+        site = f' | <link href={quoteattr(project["site"])} color="#242424">Live website</link>' if project.get("site") else ""
+        story.append(Paragraph(f'{link}: {escape(plain_text(project["en"]))}{site}', styles["body"]))
+
+    heading("Education & Languages")
+    add_paragraph(story, common["education"], styles["body"])
+    add_paragraph(story, common["languages"]["en"], styles["body"])
 
     def draw_footer(canvas, document):
         canvas.saveState()
         canvas.setFont("Helvetica", 8)
-        canvas.setFillColor(colors.HexColor("#536568"))
-        canvas.drawString(16 * mm, 9 * mm, f"{variant_key} resume | Source: supplied CV and confirmed education")
+        canvas.setFillColor(colors.HexColor("#555555"))
         canvas.drawRightString(194 * mm, 9 * mm, str(document.page))
         canvas.restoreState()
 
@@ -93,7 +90,7 @@ def build_resume(variant_key: str, filename: str, source: dict, variant: dict, s
         bottomMargin=16 * mm,
         title=variant["title"],
         author=common["name"],
-        subject="ATS-friendly resume generated from verified profile data",
+        subject="Software engineering resume",
     )
     document.build(story, onFirstPage=draw_footer, onLaterPages=draw_footer)
     print(path)
@@ -108,27 +105,26 @@ def main() -> None:
     styles = {
         "name": ParagraphStyle(
             "ResumeName", parent=base_styles["Title"], fontName="Helvetica-Bold",
-            fontSize=22, leading=25, alignment=TA_LEFT, textColor=colors.HexColor("#183033"),
+            fontSize=22, leading=25, alignment=TA_LEFT, textColor=colors.HexColor("#151515"),
             spaceAfter=3,
         ),
         "headline": ParagraphStyle(
             "ResumeHeadline", parent=base_styles["Normal"], fontName="Helvetica",
-            fontSize=12, leading=15, textColor=colors.HexColor("#27656c"), spaceAfter=8,
+            fontSize=12, leading=15, textColor=colors.HexColor("#202020"), spaceAfter=8,
         ),
-        "draft": ParagraphStyle(
-            "ResumeDraft", parent=base_styles["Normal"], fontName="Helvetica",
-            fontSize=8.5, leading=11, textColor=colors.HexColor("#536568"),
-            borderColor=colors.HexColor("#aa5427"), borderWidth=0.6,
-            borderPadding=6, spaceAfter=6,
+        "role": ParagraphStyle(
+            "ResumeRole", parent=base_styles["BodyText"], fontName="Helvetica-Bold",
+            fontSize=10, leading=13, textColor=colors.HexColor("#151515"),
+            spaceBefore=4, spaceAfter=3,
         ),
         "section": ParagraphStyle(
             "ResumeSection", parent=base_styles["Heading2"], fontName="Helvetica-Bold",
-            fontSize=11, leading=14, textColor=colors.HexColor("#183033"),
+            fontSize=11, leading=14, textColor=colors.HexColor("#151515"),
             spaceBefore=4, spaceAfter=5,
         ),
         "body": ParagraphStyle(
             "ResumeBody", parent=base_styles["BodyText"], fontName="Helvetica",
-            fontSize=9.5, leading=13, textColor=colors.HexColor("#263c3e"), spaceAfter=5,
+            fontSize=10, leading=13, textColor=colors.HexColor("#242424"), spaceAfter=3,
         ),
     }
     build_resume("backend", "backend-software-engineer.pdf", source, source["variants"]["backend"], styles)

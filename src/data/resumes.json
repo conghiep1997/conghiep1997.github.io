@@ -2,24 +2,56 @@
   "common": {
     "name": "Nguyen Cong Hiep",
     "email": "conghiep1810@gmail.com",
-    "links": [],
+    "links": [
+      {
+        "label": "Portfolio",
+        "url": "https://conghiep1997.github.io/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/conghiep1997"
+      }
+    ],
     "location": "Ho Chi Minh City, Vietnam",
-    "education": "University of Science (HCMUS) | Software Engineering | 2015–2019 | Graduated",
+    "education": "University of Science (HCMUS) | College Diploma, Software Engineering | 2015–2019",
     "experience": {
       "company": "FUJINET SYSTEMS JSC",
       "title": "Software Developer",
       "period": "April 2019 – April 2021",
-      "summary": "CV-listed work includes detail design, programming, self-review, unit testing, code review, and clean-code practices.",
+      "summary": "Contributed to detailed design, development, code review, unit testing and maintenance of enterprise ERP software.",
       "project": "Japanese construction ERP; developer in a team of 5–7.",
-      "projectDetails": "Analysis and design, development, code review, optimization, and bug fixing across cost control, construction management, inventory, employee management, and accounting workflows.",
-      "technology": "VB.NET, WinForms, WebForms, Web Services, ASP.NET MVC, Web API, AngularJS, Oracle, SQL Server, Active Reports, TFS, SVN, ExcelCreator"
+      "projectDetails": "Implemented and maintained cost control, construction management, inventory, employee management and accounting workflows; contributed to optimization and bug fixing.",
+      "technology": "VB.NET, WinForms, WebForms, Web Services, ASP.NET MVC, Web API, AngularJS, Oracle, SQL Server, Active Reports, TFS, SVN, ExcelCreator",
+      "bullets": [
+        {
+          "en": "Contributed to detailed design, implementation, review, unit testing and maintenance of a Japanese construction ERP system (team of 5–7).",
+          "vi": "Tham gia thiết kế chi tiết, triển khai, rà soát mã, kiểm thử đơn vị và bảo trì hệ thống ERP xây dựng Nhật Bản (nhóm 5–7 người)."
+        },
+        {
+          "en": "Worked across cost control, construction, inventory, employee management and accounting workflows; optimization and bug fixing.",
+          "vi": "Tham gia các luồng kiểm soát chi phí, thi công, tồn kho, nhân sự và kế toán; tối ưu và sửa lỗi."
+        },
+        {
+          "en": "VB.NET, WinForms, WebForms, ASP.NET MVC, Web API, Oracle, SQL Server, AngularJS, ActiveReports, TFS, SVN.",
+          "vi": "VB.NET, WinForms, WebForms, ASP.NET MVC, Web API, Oracle, SQL Server, AngularJS, ActiveReports, TFS, SVN."
+        }
+      ]
     },
-    "sourceNote": "Based on the supplied CV and owner-confirmed education. SPLUS end date is expected December 2026.",
     "splus": {
       "company": "SPLUS SOFTWARE",
       "title": "Backend Developer",
       "period": "April 2021 – December 2026 (expected)",
-      "summary": "Backend development and maintenance across projects, including REST APIs, relational databases, Python, PHP/Laravel, AWS, CI/CD, unit testing and production troubleshooting."
+      "summary": "Contributed to backend development and maintenance across multiple software projects, including REST APIs and database functionality. Contributed to unit testing, maintenance and production troubleshooting across backend projects.",
+      "bullets": [
+        {
+          "en": "Contributed to backend development and maintenance across multiple software projects, including REST APIs and database functionality.",
+          "vi": "Tham gia phát triển và bảo trì backend qua nhiều dự án, bao gồm REST API và chức năng cơ sở dữ liệu."
+        },
+        {
+          "en": "Contributed to unit testing, maintenance and production troubleshooting across backend projects.",
+          "vi": "Tham gia kiểm thử đơn vị, bảo trì và xử lý sự cố production qua các dự án backend."
+        }
+      ]
     },
     "personalProject": {
       "name": "Hipe Studio",
@@ -27,40 +59,69 @@
       "summary": "Multilingual static product catalog, with source-controlled builds and a public deployment.",
       "source": "https://github.com/conghiep1997/hipestudio",
       "site": "https://hipestudio.xyz/"
-    }
+    },
+    "educationVi": "Trường Đại học Khoa học Tự nhiên (HCMUS) | Bằng cao đẳng, Kỹ thuật phần mềm | 2015–2019",
+    "languages": {
+      "en": "Vietnamese: native | English: basic (self-assessed), technical reading with support",
+      "vi": "Tiếng Việt: bản ngữ | Tiếng Anh: cơ bản (tự đánh giá), đọc tài liệu kỹ thuật có hỗ trợ"
+    },
+    "selectedProjects": [
+      {
+        "name": "B2R",
+        "en": "Browser extension integrating Backlog and Redmine APIs, issue/comment synchronization and AI-assisted translation.",
+        "vi": "Tiện ích trình duyệt tích hợp API Backlog và Redmine, đồng bộ issue/bình luận và dịch có AI hỗ trợ.",
+        "source": "https://github.com/conghiep1997/b2r"
+      },
+      {
+        "name": "Hipe Studio",
+        "en": "Multilingual product catalog with validated static builds and public deployment.",
+        "vi": "Catalog đa ngôn ngữ, có kiểm tra build tĩnh và triển khai công khai.",
+        "source": "https://github.com/conghiep1997/hipestudio",
+        "site": "https://hipestudio.xyz/"
+      }
+    ]
   },
   "variants": {
     "backend": {
       "title": "Backend Software Engineer",
-      "summary": "Backend Software Engineer with over seven years of experience across enterprise applications and backend projects, working with Python, PHP/Laravel, VB.NET, relational databases and AWS.",
+      "summary": "Backend Software Engineer with 7+ years of experience in enterprise applications and backend development. Experience with Python, PHP/Laravel, VB.NET, REST APIs, relational databases, AWS, testing and production troubleshooting.",
       "skills": [
         "Python",
         "PHP/Laravel",
         "VB.NET",
         ".NET",
+        "REST APIs",
         "MySQL",
         "PostgreSQL",
         "SQL Server",
         "Oracle",
-        "REST APIs",
+        "OOP/SOLID",
+        "Unit testing",
+        "Code review",
+        "Production debugging",
         "AWS",
-        "CI/CD",
-        "Unit testing"
-      ]
+        "CI/CD"
+      ],
+      "summaryVi": "Kỹ sư phần mềm backend với hơn 7 năm kinh nghiệm phát triển ứng dụng doanh nghiệp và backend. Có kinh nghiệm Python, PHP/Laravel, VB.NET, REST API, cơ sở dữ liệu quan hệ, AWS, kiểm thử và xử lý sự cố production."
     },
     "aiReady": {
-      "title": "AI-Ready Software Engineer",
-      "summary": "Backend Software Engineer with enterprise application and API experience. The supplied CV lists AI coding agents among engineering tools.",
+      "title": "Backend & AI-Assisted Automation Engineer",
+      "summary": "Backend Software Engineer with 7+ years of enterprise application and backend experience. Uses AI coding tools to support implementation, testing, review and workflow automation. Public personal projects demonstrate API integration, data processing and human-reviewed automation.",
       "skills": [
         "Python",
         "PHP/Laravel",
         "VB.NET",
         "REST APIs",
+        "SQL",
         "Relational databases",
+        "Unit testing",
+        "Code review",
+        "Production debugging",
         "AWS",
         "CI/CD",
-        "AI coding agents"
-      ]
+        "AI-assisted workflows"
+      ],
+      "summaryVi": "Kỹ sư phần mềm backend với hơn 7 năm kinh nghiệm ứng dụng doanh nghiệp và backend. Sử dụng công cụ AI hỗ trợ triển khai, kiểm thử, rà soát mã và tự động hóa quy trình. Các dự án cá nhân công khai minh họa tích hợp API, xử lý dữ liệu và tự động hóa có người rà soát."
     }
   }
 }

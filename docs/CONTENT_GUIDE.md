@@ -2,7 +2,7 @@
 
 ## Source of truth
 
-The owner confirmed the supplied CV is the latest one available. It lists FUJINET from April 2019 through April 2021 and SPLUS from April 2021 through December 2026 (expected). Preserve the expected qualification. On 29 December 2026, the owner confirmed graduation from HCMUS in Software Engineering after studying in 2015–2019; these supersede the older education wording. Do not infer a degree type or unlisted experience.
+The owner confirmed the supplied CV is the latest one available. It lists FUJINET from April 2019 through April 2021 and SPLUS from April 2021 through December 2026 (expected). Preserve the expected qualification. On 29 December 2026, the owner confirmed a college diploma in Software Engineering from HCMUS after studying in 2015–2019; this supersedes older education wording. Do not claim a bachelor’s degree, evaluated equivalency, or unlisted experience.
 
 ## Profile and employment
 

@@ -2,7 +2,7 @@
 
 ## Source of truth
 
-The owner confirmed the supplied CV is the latest one available. It lists FUJINET from April 2019 through April 2021 and SPLUS from April 2021 through December 2026 (expected). Preserve the expected qualification and do not infer degree completion or unlisted experience.
+The owner confirmed the supplied CV is the latest one available. It lists FUJINET from April 2019 through April 2021 and SPLUS from April 2021 through December 2026 (expected). Preserve the expected qualification. On 29 December 2026, the owner confirmed graduation from HCMUS in Software Engineering after studying in 2015–2019; these supersede the older education wording. Do not infer a degree type or unlisted experience.
 
 ## Profile and employment
 
@@ -35,4 +35,4 @@ The case-study schema covers the business problem, requirements, technology sele
 
 ## Resume edits
 
-Keep both variants factually identical about dates and roles. Change emphasis and summary only. After updating `src/data/resumes.json`, run `npm run generate:resumes` and review both PDFs visually and as selectable text.
+Keep both variants factually identical about dates and roles. Change emphasis and summary only. After updating `src/data/resumes.json`, run `npm run generate:resumes` and review both PDFs visually and as selectable text. The generator also updates the legacy PDF URL to a byte-identical copy of the current Backend variant; the original source is preserved in Git history.

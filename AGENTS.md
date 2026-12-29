@@ -3,7 +3,7 @@
 ## Content accuracy and privacy
 
 - Treat `src/data/profile.json` and `src/data/resumes.json` as the factual profile source. Keep both in sync.
-- The current source CV lists SPLUS SOFTWARE from April 2021 through December 2026 (expected) and FUJINET from April 2019 through April 2021. Keep the expected end date qualified; do not infer education completion or unlisted experience.
+- The current source CV lists SPLUS SOFTWARE from April 2021 through December 2026 (expected) and FUJINET from April 2019 through April 2021. Keep the expected end date qualified. The owner confirmed graduation from HCMUS in Software Engineering after study in 2015–2019; do not infer degree type or unlisted experience.
 - Keep the commercial customer and project product names anonymized until disclosure permission is confirmed.
 - Do not add date of birth, gender, home address, or personal phone. The email address in the supplied CV is used as the public contact.
 - Keep planned, active, completed, professional, personal, learning, and AI-assisted work clearly distinguished.

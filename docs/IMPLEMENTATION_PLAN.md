@@ -4,7 +4,7 @@
 
 ## Source review and positioning
 
-The owner confirmed that this is the latest CV available. It was generated on 30 January 2021 and lists a Developer role at FUJINET SYSTEMS JSC from April 2019 as “Present” in that document, a 2019–2021 construction ERP project, a 5–7 person team, and a Software Engineer major at University of Science - HCMUS for 2015–2020. The portfolio preserves that source wording without inferring dates or claims after the CV was generated.
+The owner confirmed that this is the latest CV available. It was generated on 30 January 2021 and lists a Developer role at FUJINET SYSTEMS JSC from April 2019 as “Present” in that document, a 2019–2021 construction ERP project, a 5–7 person team, and a Software Engineer major at University of Science - HCMUS for 2015–2020. That was the original source wording. The owner confirmed on 29 December 2026 that the education dates are 2015–2019 and that they graduated from the Software Engineering program at HCMUS; this supersedes the earlier education wording without inferring a degree type.
 
 The CV documents VB.NET, WinForms, WebForms, Web Services, ASP.NET MVC, Web API, AngularJS, Oracle, SQL Server, Active Reports, ExcelCreator, TFS, SVN, object-oriented programming, unit testing, code review, optimization, and bug fixing. The named customer and products are anonymized pending permission. Personal birth date, gender, phone, and home address are excluded. The connected public GitHub profile is linked; no public email or LinkedIn was provided.
 

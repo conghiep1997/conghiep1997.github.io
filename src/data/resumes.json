@@ -4,22 +4,29 @@
     "email": "conghiep1810@gmail.com",
     "links": [],
     "location": "Ho Chi Minh City, Vietnam",
-    "education": "University of Science (HCMUS) | Software Engineering major | 2015–2020",
+    "education": "University of Science (HCMUS) | Software Engineering | 2015–2019 | Graduated",
     "experience": {
       "company": "FUJINET SYSTEMS JSC",
       "title": "Software Developer",
       "period": "April 2019 – April 2021",
       "summary": "CV-listed work includes detail design, programming, self-review, unit testing, code review, and clean-code practices.",
-      "project": "PROCES.S5 / PROCES.S6: Japanese construction ERP; developer in a team of 5–7.",
+      "project": "Japanese construction ERP; developer in a team of 5–7.",
       "projectDetails": "Analysis and design, development, code review, optimization, and bug fixing across cost control, construction management, inventory, employee management, and accounting workflows.",
       "technology": "VB.NET, WinForms, WebForms, Web Services, ASP.NET MVC, Web API, AngularJS, Oracle, SQL Server, Active Reports, TFS, SVN, ExcelCreator"
     },
-    "sourceNote": "Based on the supplied CV. SPLUS end date is expected December 2026.",
+    "sourceNote": "Based on the supplied CV and owner-confirmed education. SPLUS end date is expected December 2026.",
     "splus": {
       "company": "SPLUS SOFTWARE",
       "title": "Backend Developer",
       "period": "April 2021 – December 2026 (expected)",
       "summary": "Backend development and maintenance across projects, including REST APIs, relational databases, Python, PHP/Laravel, AWS, CI/CD, unit testing and production troubleshooting."
+    },
+    "personalProject": {
+      "name": "Hipe Studio",
+      "kind": "AI-assisted personal project",
+      "summary": "Multilingual static product catalog, with source-controlled builds and a public deployment.",
+      "source": "https://github.com/conghiep1997/hipestudio",
+      "site": "https://hipestudio.xyz/"
     }
   },
   "variants": {

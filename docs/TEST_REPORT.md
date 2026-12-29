@@ -1,6 +1,6 @@
 # Test and verification report
 
-**Run date:** 15 December 2026. **Scope:** local checks and the requested GitHub Pages deployment at `https://conghiep1997.github.io/`.
+**Run date:** 15 December 2026. **Scope:** local checks and the requested GitHub Pages deployment at `https://conghiep1997.github.io/`. This report describes the historical test run; on 29 December 2026, the owner confirmed graduation from the HCMUS Software Engineering program after studying in 2015–2019.
 
 ## Checks
 
@@ -31,7 +31,7 @@ The mobile Lighthouse process stalled before producing a report. Mobile layout w
 ## Build warning and remaining limits
 
 - Astro emits a warning about optional Mermaid-related chunks over 500 kB (the largest emitted chunk is about 1.5 MB). Current blog and case-study records are drafts, so those chunks are not requested by the homepage. A published article/case study with Mermaid should be measured separately before relying on its diagram-page performance.
-- The owner confirmed the supplied CV is the latest one available; it was generated in 2021. Its “Present” wording is kept as source wording, but does not establish dates or experience after the CV was generated. Degree completion, current English proficiency, email/LinkedIn details, and client/product disclosure permission are also not established. The website and PDF resumes remain previews of the supplied source.
+- The owner confirmed the supplied CV is the latest one available; it was generated in 2021. Its “Present” wording is kept as source wording, but does not establish dates or experience after the CV was generated. At the time of this run, education completion, current English proficiency, email/LinkedIn details, and client/product disclosure permission were not established. The education statement was superseded by the later owner confirmation above. The website and PDF resumes remain previews of the supplied source.
 - No substantive personal portfolio project, lab demo, or technical blog article was supplied. Roadmap ideas and content examples remain clearly marked as planned/draft.
 - Custom-domain DNS, production response headers, live-page Lighthouse, and browser print-to-PDF were not tested. The site is deployed at the default GitHub Pages domain.
 - Lighthouse's 100 accessibility score is automated and does not certify accessibility. Keyboard focus, semantic landmarks, reduced-motion behavior, language routes, and contrast were also reviewed in the local rendered page, but a full assistive-technology review remains outstanding.

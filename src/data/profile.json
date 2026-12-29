@@ -50,9 +50,9 @@
   },
   "education": {
     "institution": "University of Science - HCMUS",
-    "program": "Software Engineer",
-    "dates": "2015–2020",
-    "completionConfirmed": false
+    "program": "Software Engineering",
+    "dates": "2015–2019",
+    "completionConfirmed": true
   },
   "language": {
     "name": "English",
@@ -60,8 +60,8 @@
     "currentLevelConfirmed": false
   },
   "draftNotice": {
-    "en": "Based on the supplied CV. The SPLUS end date of December 2026 is expected; degree completion is not confirmed.",
-    "vi": "Dựa trên CV đã cung cấp. Mốc kết thúc tại SPLUS tháng 12/2026 là dự kiến; tình trạng tốt nghiệp chưa được xác nhận."
+    "en": "Based on the supplied CV and owner-confirmed education. The SPLUS end date of December 2026 is expected.",
+    "vi": "Dựa trên CV đã cung cấp và thông tin học vấn đã được xác nhận. Mốc kết thúc tại SPLUS tháng 12/2026 là dự kiến."
   },
   "splus": {
     "company": "SPLUS SOFTWARE",
@@ -69,5 +69,15 @@
     "startDate": "2021-04",
     "endDate": "2026-12",
     "endDateExpected": true
+  },
+  "personalProject": {
+    "name": "Hipe Studio",
+    "kind": "AI-assisted personal project",
+    "summary": {
+      "en": "Multilingual static product catalog, with source-controlled builds and a public deployment.",
+      "vi": "Catalog sản phẩm tĩnh đa ngôn ngữ, với quy trình build được quản lý trong mã nguồn và website công khai."
+    },
+    "source": "https://github.com/conghiep1997/hipestudio",
+    "site": "https://hipestudio.xyz/"
   }
 }

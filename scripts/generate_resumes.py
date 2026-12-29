@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, quoteattr
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
@@ -39,9 +40,11 @@ def add_paragraph(story: list, value: str, style: ParagraphStyle) -> None:
 def build_resume(variant_key: str, filename: str, source: dict, variant: dict, styles: dict) -> None:
     common = source["common"]
     experience = common["experience"]
+    personal_project = common["personalProject"]
     story = []
     add_paragraph(story, common["name"], styles["name"])
     add_paragraph(story, variant["title"], styles["headline"])
+    add_paragraph(story, f"{common['location']} | {common['email']}", styles["body"])
     add_paragraph(story, common["sourceNote"], styles["draft"])
 
     for heading, paragraphs in [
@@ -62,17 +65,21 @@ def build_resume(variant_key: str, filename: str, source: dict, variant: dict, s
         ),
         ("Technical Skills", [", ".join(variant["skills"])]),
         ("Education", [common["education"]]),
+        ("Personal Project (AI-assisted)", [f"{personal_project['name']} | {personal_project['summary']}"]),
     ]:
         story.append(Spacer(1, 3 * mm))
         add_paragraph(story, heading, styles["section"])
         for paragraph in paragraphs:
             add_paragraph(story, paragraph, styles["body"])
 
+    for label, url in [("Source", personal_project["source"]), ("Website", personal_project["site"])]:
+        story.append(Paragraph(f'{label}: <link href={quoteattr(url)} color="#27656c">{escape(url)}</link>', styles["body"]))
+
     def draw_footer(canvas, document):
         canvas.saveState()
         canvas.setFont("Helvetica", 8)
         canvas.setFillColor(colors.HexColor("#536568"))
-        canvas.drawString(16 * mm, 9 * mm, f"Draft | {variant_key} resume | Source: supplied CV")
+        canvas.drawString(16 * mm, 9 * mm, f"{variant_key} resume | Source: supplied CV and confirmed education")
         canvas.drawRightString(194 * mm, 9 * mm, str(document.page))
         canvas.restoreState()
 
@@ -86,7 +93,7 @@ def build_resume(variant_key: str, filename: str, source: dict, variant: dict, s
         bottomMargin=16 * mm,
         title=variant["title"],
         author=common["name"],
-        subject="Draft ATS-friendly resume generated from verified profile data",
+        subject="ATS-friendly resume generated from verified profile data",
     )
     document.build(story, onFirstPage=draw_footer, onLaterPages=draw_footer)
     print(path)
@@ -126,6 +133,9 @@ def main() -> None:
     }
     build_resume("backend", "backend-software-engineer.pdf", source, source["variants"]["backend"], styles)
     build_resume("ai-ready", "ai-ready-software-engineer.pdf", source, source["variants"]["aiReady"], styles)
+    # Preserve older inbound download URLs without serving stale personal data.
+    # The original source remains in Git history.
+    shutil.copyfile(OUTPUT / "backend-software-engineer.pdf", OUTPUT / "Nguyen_Cong_Hiep_CV_Black.pdf")
 
 
 if __name__ == "__main__":

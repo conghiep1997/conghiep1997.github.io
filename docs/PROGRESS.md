@@ -13,7 +13,7 @@
 
 ## Not completed / evidence needed
 
-- Confirm current employment and dates since 2021, education completion, English level, seniority, current technologies, and any public email or LinkedIn details.
+- Confirm current employment and dates since 2021, English level, seniority, current technologies, and any public email or LinkedIn details. On 29 December 2026, the owner confirmed graduation from the HCMUS Software Engineering program after studying in 2015–2019.
 - Confirm permission to publish employer/client/product details.
 - Add actual repositories, completed project case studies, runnable lab work, and technical articles; the eight roadmap entries remain planned.
 - Mobile Lighthouse, complete manual assistive-technology review, live-page Lighthouse, custom-domain DNS, and browser print-to-PDF remain outstanding.

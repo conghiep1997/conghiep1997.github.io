@@ -22,7 +22,8 @@ const projectResponsibilities = locale === 'en'
 const responsibilityLabels = locale === 'en'
   ? ['Detailed design', 'Programming', 'Self-review', 'Unit testing', 'Code review', 'Clean-code practices']
   : ['Thiết kế chi tiết', 'Lập trình', 'Tự rà soát', 'Kiểm thử đơn vị', 'Rà soát mã nguồn', 'Thực hành clean code'];
-const educationDate = locale === 'en' ? '2015–2020' : '2015–2020';
+const educationDate = profile.education.dates;
+const educationProgram = locale === 'en' ? profile.education.program : t.experience.educationProgram;
 const evidenceLabel = (evidence: string) => {
   if (evidence === 'professional experience') return t.common.professionalExperience;
   if (evidence === 'practical experience') return t.common.practicalExperience;
@@ -37,7 +38,7 @@ const evidenceLabel = (evidence: string) => {
     <div><h2>{t.about.strengthsTitle}</h2><ul class="plain-list">{t.about.strengths.map((item) => <li>{item}</li>)}</ul></div>
     <div><h2>{t.about.clarifyTitle}</h2><ul class="plain-list">{t.about.clarify.map((item) => <li>{item}</li>)}</ul></div>
   </section>
-  <section class="content-section"><h2>{t.experience.educationTitle}</h2><p>{profile.education.institution} · {profile.education.program} · {educationDate}</p><p class="evidence-note">{t.experience.educationNote}</p></section>
+  <section class="content-section"><h2>{t.experience.educationTitle}</h2><p>{profile.education.institution} · {educationProgram} · {educationDate}</p><p class="evidence-note">{t.experience.educationNote}</p></section>
 </div>}
 
 {pageKey === 'experience' && <div class="page-wrap">
@@ -61,7 +62,7 @@ const evidenceLabel = (evidence: string) => {
     </article>
   </section>
   <section class="content-section content-grid">
-    <div><h2>{t.experience.educationTitle}</h2><p>{profile.education.institution}</p><p>{profile.education.program} · {educationDate}</p><p class="evidence-note">{t.experience.educationNote}</p></div>
+    <div><h2>{t.experience.educationTitle}</h2><p>{profile.education.institution}</p><p>{educationProgram} · {educationDate}</p><p class="evidence-note">{t.experience.educationNote}</p></div>
     <div><h2>{t.experience.languageTitle}</h2><p>{t.experience.languageNote}</p></div>
   </section>
 </div>}
@@ -113,9 +114,9 @@ const evidenceLabel = (evidence: string) => {
     </article>
     <article class="evidence-project">
       <div class="project-meta"><span>{t.projects.hipeStudioStatus}</span></div>
-      <h3>Hipe Studio</h3>
+      <h3>{profile.personalProject.name}</h3>
       <p>{t.projects.hipeStudioDescription}</p>
-      <a href="https://github.com/conghiep1997/hipestudio">{t.projects.sourceLink}</a>
+      <p><a href={profile.personalProject.source}>{t.projects.sourceLink}</a> · <a href={profile.personalProject.site}>{t.projects.liveLink}</a></p>
     </article>
   </section>
   <section class="content-section"><h2>{t.projects.roadmapTitle}</h2><p>{t.projects.roadmapLead}</p><div class="project-roadmap">
@@ -155,7 +156,8 @@ const evidenceLabel = (evidence: string) => {
 {pageKey === 'resume' && <div class="page-wrap">
   <header class="page-heading"><p class="section-kicker">ATS-friendly · Selectable text · A4 print</p><h1>{info.title}</h1><p>{t.resume.lead}</p></header>
   <section class="content-section"><div class="resume-tools">
-    <a class="button" href={withBase('/resume/Nguyen_Cong_Hiep_CV_Black.pdf')} download>{locale === 'en' ? 'Download original CV' : 'Tải CV gốc'} · PDF</a>
+    <a class="button" href={withBase('/resume/backend-software-engineer.pdf')} download>{t.resume.backendTitle} · PDF</a>
+    <a class="button button-secondary" href={withBase('/resume/ai-ready-software-engineer.pdf')} download>{t.resume.aiTitle} · PDF</a>
   </div><ResumeDocument locale={locale} variant="backend" /></section>
 </div>}
 

@@ -24,12 +24,12 @@
       "technology": "VB.NET, WinForms, WebForms, Web Services, ASP.NET MVC, Web API, AngularJS, Oracle, SQL Server, Active Reports, TFS, SVN, ExcelCreator",
       "bullets": [
         {
-          "en": "Contributed to detailed design, implementation, review, unit testing and maintenance of a Japanese construction ERP system (team of 5–7).",
-          "vi": "Tham gia thiết kế chi tiết, triển khai, rà soát mã, kiểm thử đơn vị và bảo trì hệ thống ERP xây dựng Nhật Bản (nhóm 5–7 người)."
+          "en": "Collaborated in a 5–7-person team to design, implement, review, unit-test and maintain a Japanese construction ERP system.",
+          "vi": "Phối hợp với nhóm 5–7 người để thiết kế, triển khai, rà soát mã, kiểm thử đơn vị và bảo trì hệ thống ERP xây dựng Nhật Bản."
         },
         {
-          "en": "Worked across cost control, construction, inventory, employee management and accounting workflows; optimization and bug fixing.",
-          "vi": "Tham gia các luồng kiểm soát chi phí, thi công, tồn kho, nhân sự và kế toán; tối ưu và sửa lỗi."
+          "en": "Implemented and maintained cost control, construction management, inventory, employee management and accounting workflows; contributed to optimization and defect fixes.",
+          "vi": "Triển khai và bảo trì các luồng kiểm soát chi phí, quản lý thi công, tồn kho, nhân sự và kế toán; tham gia tối ưu và sửa lỗi."
         },
         {
           "en": "VB.NET, WinForms, WebForms, ASP.NET MVC, Web API, Oracle, SQL Server, AngularJS, ActiveReports, TFS, SVN.",
@@ -44,12 +44,12 @@
       "summary": "Contributed to backend development and maintenance across multiple software projects, including REST APIs and database functionality. Contributed to unit testing, maintenance and production troubleshooting across backend projects.",
       "bullets": [
         {
-          "en": "Contributed to backend development and maintenance across multiple software projects, including REST APIs and database functionality.",
-          "vi": "Tham gia phát triển và bảo trì backend qua nhiều dự án, bao gồm REST API và chức năng cơ sở dữ liệu."
+          "en": "Developed and maintained backend components across multiple software projects, including REST APIs and relational database functionality.",
+          "vi": "Phát triển và bảo trì các thành phần backend của nhiều dự án phần mềm, bao gồm REST API và chức năng cơ sở dữ liệu quan hệ."
         },
         {
-          "en": "Contributed to unit testing, maintenance and production troubleshooting across backend projects.",
-          "vi": "Tham gia kiểm thử đơn vị, bảo trì và xử lý sự cố production qua các dự án backend."
+          "en": "Contributed to unit testing, software maintenance and production troubleshooting across backend projects.",
+          "vi": "Tham gia kiểm thử đơn vị, bảo trì phần mềm và xử lý sự cố production qua các dự án backend."
         }
       ]
     },
@@ -68,14 +68,14 @@
     "selectedProjects": [
       {
         "name": "B2R",
-        "en": "Browser extension integrating Backlog and Redmine APIs, issue/comment synchronization and AI-assisted translation.",
-        "vi": "Tiện ích trình duyệt tích hợp API Backlog và Redmine, đồng bộ issue/bình luận và dịch có AI hỗ trợ.",
+        "en": "Developed an AI-assisted Chrome extension integrating Backlog and Redmine APIs, with issue/comment synchronization and translation previews before submission.",
+        "vi": "Phát triển tiện ích Chrome có AI hỗ trợ, tích hợp API Backlog và Redmine, đồng bộ issue/bình luận và xem trước bản dịch trước khi gửi.",
         "source": "https://github.com/conghiep1997/b2r"
       },
       {
         "name": "Hipe Studio",
-        "en": "Multilingual product catalog with validated static builds and public deployment.",
-        "vi": "Catalog đa ngôn ngữ, có kiểm tra build tĩnh và triển khai công khai.",
+        "en": "Built an AI-assisted multilingual product catalog spanning 10 language routes, with automated build validation and a public deployment.",
+        "vi": "Xây dựng catalog sản phẩm cá nhân có AI hỗ trợ với route cho 10 ngôn ngữ, kiểm tra build tự động và triển khai công khai.",
         "source": "https://github.com/conghiep1997/hipestudio",
         "site": "https://hipestudio.xyz/"
       }
